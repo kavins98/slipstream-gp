@@ -1,1 +1,40 @@
-# slipstream-gp
+# Slipstream GP
+
+A 3D racing game that runs in the browser. It is a single static page (`index.html`) built with Three.js, with no build step and no server.
+
+## Features
+
+- Race up to 30 AI drivers on four circuits: Coastline, Ridge Loop, Monaco and Monza.
+- AI drivers have their own Pace, Qualifying, Racecraft and Aggression ratings. They defend, divebomb, use the slipstream and follow the racing line.
+- Soft, medium and hard tyres with wear, pit stops (2 to 3.5 s, with a 5% chance of a fumbled 5 to 7 s stop), and car setup for downforce and drag.
+- Qualifying in three sessions, Q1 to Q3, plus yellow flags, penalties and a safety car.
+- Career mode: two-car teams, points, and car development between races.
+- F1 2026 mode: the 2026 grid of teams and drivers in simplified team colours, with open-wheel cars and an F1-style cockpit view. This is an unofficial fan mode, not affiliated with Formula 1 or any team.
+- Chase, TV and cockpit cameras. The cockpit view has working dials and a steering wheel that turns as you steer.
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| W / ↑ | Throttle |
+| S / ↓ | Brake, hold to reverse |
+| A / D | Steer |
+| Space | Handbrake |
+| C | Change camera |
+| R | Reset to track |
+| B | Box this lap (pit stop) |
+| 1 / 2 / 3 | Tyres for the stop: soft, medium, hard |
+| X | Qualifying: end your session |
+| P | Pause |
+
+Touch controls appear on phones and tablets.
+
+## Run it locally
+
+Open `index.html` in a browser. It needs an internet connection, because Three.js and the fonts load from public CDNs. Settings and career progress are saved in the browser.
+
+## Hosting
+
+**GitHub Pages:** go to Settings → Pages and set Source to "Deploy from a branch", Branch to `main`, and folder to `/ (root)`. The game then appears at `https://<user>.github.io/slipstream-gp/`.
+
+**Render:** create a new Static Site from this repository with an empty build command and publish directory `.`. You can also use the included `render.yaml` blueprint.
