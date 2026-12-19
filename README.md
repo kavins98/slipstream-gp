@@ -38,3 +38,7 @@ Open `index.html` in a browser. It needs an internet connection, because Three.j
 **GitHub Pages:** go to Settings → Pages and set Source to "Deploy from a branch", Branch to `main`, and folder to `/ (root)`. The game then appears at `https://<user>.github.io/slipstream-gp/`.
 
 **Render:** create a new Static Site from this repository with an empty build command and publish directory `.`. You can also use the included `render.yaml` blueprint.
+
+## Credits
+
+F1 circuit outlines are adapted from [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits) (MIT License, © Tomislav Bacinger).
