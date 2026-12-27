@@ -249,11 +249,18 @@ tr.me td{background:var(--red);color:#fff}
 .onrev #radb{bottom:calc(var(--sb) + 230px)}#flag.ord{background:#101318;color:#fff;border:2px solid #35c252}
 #touch #tC{left:calc(var(--sl) + 134px);bottom:calc(var(--sb) + var(--p) + 8px);width:78px;height:50px;font-size:17px;border-radius:14px}.tilt #touch #tC{bottom:calc(var(--sb) + var(--p)*1.18 + 8px)}
 #redB{background:var(--bg)}#redB .btns{position:sticky;bottom:-22px;background:var(--bg);padding:10px 0;margin-bottom:-10px}
-#radb,#radm{--p:clamp(80px,26vh,112px)}
-@media (max-width:700px){#radb{bottom:auto;top:min(calc(var(--st) + 456px),54dvh);font-size:14px;padding:7px 11px;flex-direction:column;gap:1px}.onrev #radb{bottom:auto}#radm{bottom:auto;top:44dvh;z-index:6}}
-@media (max-width:700px) and (orientation:portrait){#flag{top:calc(var(--st) + 324px);left:calc(var(--sl) + 112px);right:calc(var(--sr) + 122px);transform:none;white-space:normal;padding:6px 8px;font-size:18px}#flag small{font-size:12px;line-height:1.25}.watch #flag{right:auto;transform:translateX(-50%);white-space:nowrap}#redB .btns{bottom:-22px}#touch #tC{width:70px}}
-@media (max-height:500px) and (orientation:landscape){#radb{left:calc(var(--sl) + var(--p)*2 + 18px);right:calc(var(--sr) + var(--p) + 20px);transform:none;width:fit-content;margin:0 auto;bottom:calc(var(--sb) + 104px);top:auto;font-size:13.5px;line-height:1.3;padding:5px 10px;max-width:none;flex-direction:row}.onrev #radb{bottom:auto;top:calc(var(--st) + 96px)}
-#radm{top:auto;bottom:var(--sb);left:calc(var(--sl) + var(--p)*2 + 18px);right:calc(var(--sr) + var(--p)*2 + 22px);transform:none;width:auto;max-width:440px;margin:0 auto;gap:4px;padding:5px}#radm button{min-height:40px;font-size:12.5px;line-height:1.15;padding:2px 7px}.tch.tilt #radm{left:calc(var(--sl) + var(--p)*1.18 + 90px);right:calc(var(--sr) + var(--p)*1.18 + 16px)}#redB .btns{bottom:-16px}#touch #tC{width:70px}}
+/* phones and tablets: the radio stays in the left corner, over the car's own panels and above the thumb buttons, never over the road */
+#hud{--rp:clamp(80px,26vh,112px)}
+.tch #radb,.tch #radm{left:var(--sl);right:auto;top:auto;bottom:calc(var(--sb) + var(--rp) + 66px);transform:none;margin:0;width:calc(var(--rp)*2 + 10px);max-width:none;box-sizing:border-box}.tch.tilt #radb,.tch.tilt #radm{bottom:calc(var(--sb) + var(--rp)*1.18 + 66px)}
+.tch #radb{display:block;font-size:12.5px;line-height:1.3;padding:5px 9px 6px;border-left-width:3px;background:#0d0f13;z-index:4;pointer-events:none}.tch #radb[hidden],.tch #radm[hidden]{display:none}.tch #radb b{font-size:13px;line-height:1;margin-right:6px}
+.tch #radm{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(44px,1fr);gap:4px;padding:4px;background:#0d0f13;z-index:6}.tch #radm button{min-height:0;justify-content:center;text-align:center;font-size:12.5px;line-height:1.1;padding:2px;border-color:transparent;background:#2a2f38;color:#fff}.tch #radm button:active{background:#f5b700;color:#111}.tch #radm button:only-child{grid-column:1/-1}
+@media (max-width:700px){#radb{bottom:auto;top:min(calc(var(--st) + 456px),54dvh);font-size:14px;padding:7px 11px}#radm{bottom:auto;top:44dvh;z-index:6}}
+@media (max-width:700px) and (orientation:portrait){#flag{top:calc(var(--tlb,240px) + 74px);left:calc(var(--sl) + 112px);right:calc(var(--sr) + 122px);transform:none;white-space:normal;padding:6px 8px;font-size:18px}#flag small{font-size:12px;line-height:1.25}.watch #flag{right:auto;transform:translateX(-50%);white-space:nowrap}#redB .btns{bottom:-22px}#touch #tC{width:70px}
+.tch #radb,.tch.tilt #radb{top:var(--tlb,240px);bottom:auto;width:184px}.tch #radm,.tch.tilt #radm{top:var(--st);bottom:auto;width:238px}}
+@media (max-height:500px) and (orientation:landscape){.tch #radb,.tch.tilt #radb{top:calc(var(--st) + 50px);bottom:auto}.tch #radm{top:calc(var(--st) + 50px);bottom:calc(var(--sb) + var(--rp) + 62px)}.tch.tilt #radm{top:calc(var(--st) + 50px);bottom:calc(var(--sb) + var(--rp)*1.18 + 62px)}.tch #radm{grid-auto-rows:minmax(0,1fr)}#redB .btns{bottom:-16px}#touch #tC{width:70px}}
+@media (max-height:340px) and (orientation:landscape){.tch #radb{font-size:11.5px;line-height:1.2}.tch #radm button{font-size:11px;line-height:1;padding:1px}}
+@media (min-width:701px) and (min-height:501px) and (pointer:coarse){.tch #speedo{right:auto;left:50%;transform:translateX(-50%)}.tch #tmp{right:calc(50% + 104px)}html .onrev #speedo{display:none}html .onrev #tmp{right:calc(50% + 133px)}.watch.tch #speedo{left:auto;right:var(--sr);transform:none}}
+@media (min-width:701px) and (max-width:899px) and (min-height:501px){.tch #tmp{right:calc(50% - 62px);bottom:calc(var(--sb) + 150px)}}
 /* career: money */
 .cash{display:flex;gap:14px;align-items:center;margin-bottom:8px}.cash b{font:800 34px/1 "Saira Condensed"}.cash span{font-size:13px;color:var(--mute);line-height:1.4}.neg{color:light-dark(#b3261e,#ff8a80)!important}.gain{color:light-dark(#0a7d32,#4fd67f)}#careerBody .sub b{font:inherit;font-weight:700}
 .ledg{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px}.stars{color:#d99200;letter-spacing:1px;white-space:nowrap;font-size:14px}.stars i{font-style:normal;color:var(--line)}
@@ -3325,8 +3332,8 @@ const radOn=()=>S.rad!==0&&!W&&player&&player.isPlayer&&!player.out&&!player.fin
 const rl=(r,x)=>fill('{'+r+'}',x);
 function radReset(){voStop();Object.assign(RAD,{t:0,q:[],cur:null,end:-9,open:0,ord:null,done:0,res:0,no:-99,lap:0,hot:0,brk:0,tk:0,log:[],pn:0,scs:0,dmg:0,wear:0,close:-99});for(const k of['cd','gh','pair','tm'])RAD[k].clear();$('radb').hidden=$('radm').hidden=true}
 // p: 1 for information, 2 for things that matter, 3 for right now. key and cool keep the same subject from coming up again too soon
-function radTell(p,text,key,cool){if(!radOn()||S.rad===0||p<2&&S.radq)return false;if(key){if((RAD.cd.get(key)||-1)>RAD.t)return false;RAD.cd.set(key,RAD.t+(cool||30))}RAD.q.push({p,s:text,x:RAD.t+(p>1?14:7)});if(RAD.q.length>4)RAD.q.shift();return true}
-function radioSay(k){if(k==='red')radTell(3,rl('rRed'))}
+function radTell(p,text,key,cool,ban){if(!radOn()||S.rad===0||p<2&&S.radq)return false;if(key){if((RAD.cd.get(key)||-1)>RAD.t)return false;RAD.cd.set(key,RAD.t+(cool||30))}RAD.q.push({p,s:text,ban,x:RAD.t+(p>1?14:7)});if(RAD.q.length>4)RAD.q.shift();return true}
+function radioSay(k){if(k==='red')radTell(3,rl('rRed'),'',0,1)}
 function radioIntro(){radReset();setTimeout(()=>{if(mode==='form')radTell(2,rl('rHi')+' '+(heatOn()?rl('rGrid'):''))},0)}
 // the last words of the race, spoken over the results
 function radFin(){if(!S.rad||W)return;const c=player,p=standings().indexOf(c)+1,n=(SR&&SR.g||p)-p,x={p:String(p),n:plur(Math.max(0,n),'place')};radClose();RAD.q=[{p:3,s:rl(c.out?'rOut':p===1?'rWin':p<4?'rPod':n>2?'rUp':'rFin',x),x:RAD.t+9}]}
@@ -3335,7 +3342,7 @@ const radVo=()=>S.rad===2&&!Snd.muted()&&!VO.need&&performance.now()>VO.hold&&(V
 function radPump(){const R=RAD,c=R.cur,t=R.t;if(c&&(c.v?t-c.t>c.d*2+8:t-c.t>c.d)){if(c.v)voStop();R.cur=null;R.end=t}
  if(!R.cur&&t-R.end>1.4&&!$('radb').hidden)$('radb').hidden=true;R.q=R.q.filter(q=>q.x>t);if(!R.q.length)return;const q=R.q.reduce((a,b)=>b.p>a.p?b:a);
  if(R.cur?!(q.p===3&&R.cur.p<3):t-R.end<.4)return;R.q.splice(R.q.indexOf(q),1);q.s=tidy(q.s);const s=shown(q.s);R.cur=q;q.t=t;q.d=Math.max(2.2,1+s.split(' ').length*.33);R.log.push([+raceTime.toFixed(1),s]);
- $('radW').textContent=engName();$('radX').textContent=s;$('radb').hidden=false;Snd.crackle&&Snd.crackle();const done=()=>{if(R.cur===q){R.cur=null;R.end=RAD.t}};q.v=voSay(spoken(q.s),1.12,done,radVo())}
+ $('radW').textContent=engName();$('radX').textContent=s;$('radb').hidden=isTouch&&!!q.ban;const done=()=>{if(R.cur===q){R.cur=null;R.end=RAD.t}};q.v=voSay(spoken(q.s),1.12,done,radVo())}
 /* what the engineer knows */
 function radGaps(){const o=standings().filter(c=>!c.finished&&!c.out),k=o.indexOf(player),a=o[k-1],b=o[k+1],R=RAD,tr=(c,g,s)=>{const h=R.gh.get(c);if(!h||h.lap>=player.lapIdx)return'';const d=(g-h.g)/(player.lapIdx-h.lap);const w=gapW(Math.abs(d))+' a lap';return Math.abs(d)<.08?'':s>0?', and you are '+(d<0?'gaining ':'losing ')+w:', and the gap is '+(d>0?'growing':'shrinking')+' by '+w};
  const g=a?Math.max(.1,secs(a,player)):0,h=b?Math.max(.1,secs(player,b)):0;return{k,a,b,g,h,s:(a&&!a.pit?rl('rAh',{a:a.name,g:gapW(g),tr:tr(a,g,1)}):k?'':rl('rLead'))+' '+(b&&!b.pit&&h<9?rl('rBh',{b:b.name,h:gapW(h),ts:tr(b,h,-1)}):b?rl('rAlone'):'')}}
@@ -3360,7 +3367,7 @@ const paceNow=c=>c.ai.skill*Math.sqrt(c.grip*(c.gm||1)*c.tG*c.dm.g);
 // once a second: teammates running nose to tail, with the quicker one behind
 function ordTick(){const o=wOrder().filter(c=>!c.finished&&!c.out);if(RC.sc||RED||!S.ord)return;for(let k=1;k<o.length;k++){const a=o[k-1],b=o[k];if(!a.drv||!a.drv.tname||a.drv.tname!==b.drv.tname||a.pit||b.pit||a.yl||b.hold||b.isPlayer||b.lapIdx<1||S.laps-a.lapIdx<2)continue;
   const key=a.drv.tname,g=secs(a,b),n=clamp((RAD.pair.get(key)||0)+(g<1.25&&g>0?1:-2),0,99);RAD.pair.set(key,n);if((RAD.tm.get(key)||-999)>raceTime-150)continue;
-  if(a.isPlayer){if(n>11&&!RAD.done&&!RAD.ord&&radOn()&&(b.lastLap&&a.lastLap&&b.lastLap<a.lastLap-.12||b.grip>a.grip+.03||b.wear<a.wear-.25)){RAD.done=1;RAD.tm.set(key,raceTime);RAD.ord={o:b,t:50};b.ai.mv=0;radTell(3,rl('oMe',{m:b.name}))}}
+  if(a.isPlayer){if(n>11&&!RAD.done&&!RAD.ord&&radOn()&&(b.lastLap&&a.lastLap&&b.lastLap<a.lastLap-.12||b.grip>a.grip+.03||b.wear<a.wear-.25)){RAD.done=1;RAD.tm.set(key,raceTime);RAD.ord={o:b,t:50};b.ai.mv=0;radTell(3,rl('oMe',{m:b.name}),'',0,1)}}
   else if(n>13&&paceNow(b)>paceNow(a)*1.006){RAD.tm.set(key,raceTime);const y=ordYes(a,1);if(y)a.yl={o:b,t:55,sd:0};if(W&&AN)tell(2.3,9,'ord',y?'ord':'ordN',{a:a.name,b:b.name})}}}
 // the order the player has been given
 function ordMine(dt){const O=RAD.ord;if(!O)return;const b=O.o;O.t-=dt;const end=(k,ok)=>{RAD.ord=null;if(k)radTell(2,rl(k,{m:b.name}));if(ok!==undefined){RAD.res=ok?1:-1;if(CAR)careerOrd(ok)}};
@@ -3368,7 +3375,7 @@ function ordMine(dt){const O=RAD.ord;if(!O)return;const b=O.o;O.t-=dt;const end=
 function radTick(dt){const R=RAD;R.t+=dt;if(R.open>0&&!paused){R.open-=dt;if(R.open<=0)radClose()}if(!W)radPump();if(mode!=='race'){return}ordMine(dt);if((R.tk-=dt)>0)return;R.tk=1;ordTick();if(!radOn())return;const c=player,st=standings();
  // each lap at the line
  if(c.lapIdx>R.lap){R.lap=c.lapIdx;const G=radGaps(),left=S.laps-c.lapIdx,gx=G.s;if(left===1)radTell(2,rl('rLast',{gx}));else if(left===2&&S.laps>4)radTell(1,rl('rTwo',{gx}));else if(S.laps<8||c.lapIdx%2===0)radTell(1,(G.k?rl('rPos',{p:String(G.k+1)})+' ':'')+gx);R.gh.clear();if(G.a)R.gh.set(G.a,{g:G.g,lap:c.lapIdx});if(G.b)R.gh.set(G.b,{g:G.h,lap:c.lapIdx})}
- if(RC.sc&&!R.scs){R.scs=1;const late=S.laps-c.lapIdx>1&&S.wear&&c.wear>.35;radTell(3,rl(late?'rScp':'rSc'))}else if(RC.sc&&RC.sc.ph==='in'&&R.scs===1){R.scs=2;radTell(2,rl('rScin'))}else if(!RC.sc)R.scs=0;
+ if(RC.sc&&!R.scs){R.scs=1;const late=S.laps-c.lapIdx>1&&S.wear&&c.wear>.35;radTell(3,rl(late?'rScp':'rSc'),'',0,!late)}else if(RC.sc&&RC.sc.ph==='in'&&R.scs===1){R.scs=2;radTell(2,rl('rScin'))}else if(!RC.sc)R.scs=0;
  if((c.pen||0)>R.pn){R.pn=c.pen;radTell(2,rl('rPen',{s:nw(c.pen)}),'pen',45)}
  if(c.pit||RC.sc||RED)return;
  if(heatOn()&&raceTime-goT>15){const H=TYH[c.comp],f=(c.tt[0]+c.tt[1])/2-H.o-TWIN,r=(c.tt[2]+c.tt[3])/2-H.o-TWIN;R.hot=f>9||r>9?R.hot+1:0;if(R.hot>5&&radTell(1,rl(f>r?'rHotF':'rHotR'),'hot',70))R.hot=0;R.brk=c.bt[0]>960?R.brk+1:0;if(R.brk>1)radTell(1,rl('rBrk'),'brk',80)}
@@ -3378,12 +3385,12 @@ function radTick(dt){const R=RAD;R.t+=dt;if(R.open>0&&!paused){R.open-=dt;if(R.o
  {const k=st.indexOf(c),b=st[k+1];if(b&&!b.pit&&!b.out&&raceTime-goT>30&&!b.hold){const g=secs(c,b);R.cl=g<.95&&g>0?(R.cl||0)+1:0;if(R.cl===4)radTell(1,rl('rClose',{b:b.name}),'close',55)}}}
 /* the menu */
 function radOpts(){const c=player,m=mateOf(c),o=[];if(mode!=='race'&&mode!=='count')return[['Skip the formation lap',()=>formSkip()]];
- o.push([c.pitReq?'Stay out':'Box this lap',()=>{const was=c.pitReq;togglePit();radTell(2,was?rl('aUnbox'):rl('aBox',{ty:tyN(c.next)}))}]);
- if(m&&!m.finished){if(m.dist>c.dist)o.push(['Let me past, '+m.name,ordPass]);else o.push([m.hold?m.name+' can race':'Hold position, '+m.name,ordHold])}
- o.push(['Gaps?',()=>radTell(2,radGaps().s)]);o.push(['How are the tyres?',()=>radTell(2,radTyres())]);if(S.wear||WX.any)o.push(['When do we stop?',()=>radTell(2,radStrat())]);if(S.dmg===2)o.push(['Any damage?',()=>radTell(2,radCar())]);if(WX.kind||S.wx)o.push(['Weather?',()=>radTell(2,radWx())]);
- o.push([S.radq?'Keep me informed':'Only what matters',()=>{S.radq=S.radq?0:1;save();RAD.q.push({p:2,s:S.radq?'Copy. Only the important things.':'Copy. We will keep you informed.',x:RAD.t+9})}]);return o}
-function radOpen(){if(!radOn()||mode!=='race'&&mode!=='form'&&mode!=='count'||paused)return;const R=RAD;R.opt=radOpts();R.open=9;$('radm').innerHTML=R.opt.map(([t],k)=>`<button type="button" data-k="${k}"><kbd>${k+1}</kbd>${esc(t)}</button>`).join('');$('radm').hidden=false;$('radBtn').setAttribute('aria-pressed','true');Snd.blip()}
-function radClose(){RAD.open=0;$('radm').hidden=true;$('radBtn').setAttribute('aria-pressed','false')}
+ o.push([c.pitReq?'Stay out':'Box this lap',()=>{const was=c.pitReq;togglePit();radTell(2,was?rl('aUnbox'):rl('aBox',{ty:tyN(c.next)}))},c.pitReq?'Stay out':'Box']);
+ if(m&&!m.finished){if(m.dist>c.dist)o.push(['Let me past, '+m.name,ordPass,'Let me past']);else o.push([m.hold?m.name+' can race':'Hold position, '+m.name,ordHold,m.hold?'Free to race':'Hold position'])}
+ o.push(['Gaps?',()=>radTell(2,radGaps().s),'Gaps']);o.push(['How are the tyres?',()=>radTell(2,radTyres()),'Tyres']);if(S.wear||WX.any)o.push(['When do we stop?',()=>radTell(2,radStrat()),'Next stop']);if(S.dmg===2)o.push(['Any damage?',()=>radTell(2,radCar()),'Damage']);if(WX.kind||S.wx)o.push(['Weather?',()=>radTell(2,radWx()),'Weather']);
+ o.push([S.radq?'Keep me informed':'Only what matters',()=>{S.radq=S.radq?0:1;save();RAD.q.push({p:2,s:S.radq?'Copy. Only the important things.':'Copy. We will keep you informed.',x:RAD.t+9})},S.radq?'Talk more':'Talk less']);return o}
+function radOpen(){if(!radOn()||mode!=='race'&&mode!=='form'&&mode!=='count'||paused)return;const R=RAD;R.opt=radOpts();R.open=9;$('radm').innerHTML=R.opt.map(([t,,h],k)=>`<button type="button" data-k="${k}"${isTouch&&h?` aria-label="${esc(t)}"`:''}><kbd>${k+1}</kbd>${esc(isTouch&&h||t)}</button>`).join('');$('radm').hidden=false;$('radBtn').setAttribute('aria-pressed','true');$('tC').classList.add('on');Snd.blip()}
+function radClose(){RAD.open=0;$('radm').hidden=true;$('radBtn').setAttribute('aria-pressed','false');$('tC').classList.remove('on')}
 function radPick(k){const o=RAD.opt[k];if(!o)return;radClose();o[1]()}
 const radToggle=()=>RAD.open>0?radClose():radOpen();
 // keys while the radio is open. Returns true when the key has been used
