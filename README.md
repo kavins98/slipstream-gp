@@ -11,12 +11,20 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 - Soft, medium and hard tyres with wear, pit stops (2 to 3.5 s, with a 5% chance of a fumbled 5 to 7 s stop).
 - A garage with nineteen settings: wings, final drive, differential, springs, anti-roll bars, ride height, camber, toe, brakes and tyre pressures. It shows what each change does on the circuit you are at, with an estimated lap time, and has ready-made setups and an engineer who works one out for you. Setups are kept for each circuit and used in every mode; front wing and tyre pressures can also change at a pit stop.
 - Race starts with a rev counter: hold the revs in the green zone, which moves with the tyres and the road, and go when the lights go out. Too many revs spin the wheels, too few bog the car down.
+- A formation lap before the start: weave to warm the tyres and brake hard to heat the brakes. Choose the last part of the lap, the full lap or none, or skip it as it runs. If you let go of the controls, the car drives itself to its grid slot.
+- Tyre temperatures and brake heat: each tyre has its own temperature and each compound its own working window. Softs warm quickly and overheat when pushed, hards take longer, slicks go cold on a wet road and wet tyres cook on a dry one. Cold brakes bite late and overheated ones fade. A small panel shows all of it in figures and colours.
 - Sector times in purple (fastest of anyone), green (your best), yellow (slower) and red (much slower), for you, in qualifying and on the timing ladder.
 - Weather that changes during a race: showers build and clear, water collects on the road and in puddles, and a dry line appears where the cars run. Intermediate and wet tyres, aquaplaning, spray, and a forecast on screen. Choose Dry, Local climate, Showers or Rain.
 - Battery management, modelled on the 2026 rules: a 350 kW motor and a 4 MJ battery that recharges under braking, with Recharge, Balanced and Attack modes.
 - Overtake mode: cross a detection line within a second of the car ahead to unlock extra electric power until the next line. AI drivers manage their batteries and use it to attack and defend. It is closed on the opening lap, under yellow flags and the safety car, and in the wet.
 - Qualifying in three sessions, Q1 to Q3, plus yellow flags, penalties and a safety car.
+- Red flags: a bad enough crash stops the race. Cars are repaired, you choose tyres and can change the setup, and everyone lines up again for a second standing start.
+- A team radio: hold or tap the radio key and pick a line to box, ask for gaps, tyres, strategy, weather or damage, or tell the engineer to keep quiet. The engineer also speaks up when something matters. Words only, or with a voice.
+- Team orders: ask your teammate to let you past or to hold position. Calm drivers usually agree and aggressive ones often refuse. The team can also ask you to move over, and in a career it remembers what you did. AI teams give orders to each other too.
 - Career mode over as many seasons as you like: two-car teams, points, car development, a reputation, contracts, and offers from better teams when you beat what your car should manage. Drivers change teams, retire and are replaced over the winter, and every season has a new calendar of 6, 8, 12 or 24 races.
+- Career staff: hire a race engineer, technical director, pit crew chief and commercial manager from a list that keeps changing. Better people cost more and bring less tyre wear, more development points, quicker and safer stops, or better sponsor money.
+- Career sponsors: one main sponsor and two partners, each with a payment per race and a bonus for a goal such as finishing in the top five, beating your teammate or setting the fastest lap. Miss too many in a row and they leave. The budget pays the wages, transfers and extra development points.
+- Career transfers: after each season you choose who drives next to you, and then the other teams fill their seats with the drivers whose contracts are up.
 - A page of stats about you: results, overtakes by type, starts, top speed, rivals, records at each circuit, and a driver profile on the same scale as the AI drivers.
 - F1 2026 mode: the 2026 grid of teams and drivers in simplified team colours, with open-wheel cars and an F1-style cockpit view. This is an unofficial fan mode, not affiliated with Formula 1 or any team.
 - Watch a race: AI drivers fill the whole grid and a TV director covers it. It cuts between trackside cameras, a helicopter and onboards, looks for battles, overtakes, pit stops and incidents, and favours the cars near the front. Choose any driver or camera yourself at any time.
@@ -39,8 +47,9 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 | C | Change camera |
 | L | Racing line on or off |
 | R | Reset to track |
-| B | Box this lap (pit stop) |
+| B | Box this lap (pit stop), or skip the formation lap |
 | 1 – 5 | Tyres for the stop: soft, medium, hard, intermediate, wet |
+| T | Team radio, then a number to choose a line (hold, or tap to keep it open) |
 | E | Battery mode: recharge, balanced, attack |
 | F | Overtake mode, when it is ready |
 | X | Qualifying: end your session |
@@ -58,7 +67,7 @@ While watching a race:
 
 During replays, → or Space goes to the next one, ← goes back and Esc skips them all.
 
-On a phone, hold it sideways. Steer with the arrow buttons, or choose **Tilt the phone** under Steering and turn it like a wheel. Slide your thumb up from GAS to use overtake mode. The pause screen has tilt sensitivity and a button to set the level position. Tilt needs a secure (https) page, and iPhones ask for permission first.
+On a phone, hold it sideways. Steer with the arrow buttons, or choose **Tilt the phone** under Steering and turn it like a wheel. Slide your thumb up from GAS to use overtake mode. RADIO opens the team radio. The pause screen has tilt sensitivity and a button to set the level position. Tilt needs a secure (https) page, and iPhones ask for permission first.
 
 ## Run it locally
 
