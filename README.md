@@ -13,6 +13,9 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 - Career mode: two-car teams, points, and car development between races.
 - F1 2026 mode: the 2026 grid of teams and drivers in simplified team colours, with open-wheel cars and an F1-style cockpit view. This is an unofficial fan mode, not affiliated with Formula 1 or any team.
 - Chase, TV and cockpit cameras. The cockpit view has working dials and a steering wheel that turns as you steer.
+- Graphics: high dynamic range lighting with colour grading (Natural, TV or Cinematic look), skies and light that suit each circuit, and physically based materials for asphalt, grass, sand, gravel, concrete, carbon fibre and tyres. All textures are generated in code, so there is nothing to download.
+- Trackside scenery placed by rules and drawn with instancing: spectators, grandstands, debris fences, tyre stacks, braking boards, sponsor boards, garages, trees, bushes, rocks and grass.
+- Graphics setting: Auto, High or Fast. Auto lowers the quality by itself if the game runs slowly.
 
 ## Controls
 
@@ -23,6 +26,7 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 | A / D | Steer |
 | Space | Handbrake |
 | C | Change camera |
+| L | Racing line on or off |
 | R | Reset to track |
 | B | Box this lap (pit stop) |
 | 1 / 2 / 3 | Tyres for the stop: soft, medium, hard |
