@@ -7,7 +7,7 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 - Race up to 30 AI drivers on the full 2026 F1 calendar, plus two original circuits, Coastline and Ridge Loop.
 - Soft-body cars: bodywork flexes, dents and folds, wings and wheels tear off, and the damage changes how the car drives. Repair it in the pits, or set damage to looks only or off.
 - A colour-coded car in the corner shows fourteen parts wearing separately, from green to red, plus the tread left on each tyre. Wings, nose, suspension and bodywork can be repaired in the pits; the floor, engine, gearbox and diffuser cannot.
-- AI drivers have their own Pace, Qualifying, Racecraft and Aggression ratings. They defend, divebomb, use the slipstream and follow the racing line.
+- AI drivers have their own Pace, Qualifying, Racecraft and Aggression ratings. They defend, use the slipstream and pick their moment: late dives and long-range dive bombs, passes around the outside, dummies, and switchbacks when a rival runs in too deep. The more aggressive the driver, the more often and the bolder, and being stuck behind someone wears their patience thin.
 - Soft, medium and hard tyres with wear, pit stops (2 to 3.5 s, with a 5% chance of a fumbled 5 to 7 s stop), and car setup for downforce and drag.
 - Weather that changes during a race: showers build and clear, water collects on the road and in puddles, and a dry line appears where the cars run. Intermediate and wet tyres, aquaplaning, spray, and a forecast on screen. Choose Dry, Local climate, Showers or Rain.
 - Battery management, modelled on the 2026 rules: a 350 kW motor and a 4 MJ battery that recharges under braking, with Recharge, Balanced and Attack modes.
@@ -16,6 +16,9 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 - Career mode: two-car teams, points, and car development between races.
 - F1 2026 mode: the 2026 grid of teams and drivers in simplified team colours, with open-wheel cars and an F1-style cockpit view. This is an unofficial fan mode, not affiliated with Formula 1 or any team.
 - Watch a race: AI drivers fill the whole grid and a TV director covers it. It cuts between trackside cameras, a helicopter and onboards, looks for battles, overtakes, pit stops and incidents, and favours the cars near the front. Choose any driver or camera yourself at any time.
+- While watching, a timing ladder down the left side shows every car with intervals, gaps, last laps, tyres and stops, timed every 50 metres. The weather panel only appears when the weather changes or is about to matter.
+- An announcer calls the race: starts, overtakes and how they were done, pit stops, incidents, flags, weather and the last laps, with subtitles. On claude.ai the voice is a Claude voice where that is offered; anywhere else it is the browser's own speech.
+- Slow-motion replays of the best overtakes after the race, from trackside, the helicopter and on board. They play by themselves when you watch a race, and from the results page when you drive.
 - Two chase cameras, bonnet, cockpit and, in F1 mode, a camera above the halo. The cockpit view has working dials and a steering wheel that turns as you steer.
 - Graphics: high dynamic range lighting with colour grading (Natural, TV or Cinematic look), skies and light that suit each circuit, and physically based materials for asphalt, grass, sand, gravel, concrete, carbon fibre and tyres. All textures are generated in code, so there is nothing to download.
 - Trackside scenery placed by rules and drawn with instancing: spectators, grandstands, debris fences, tyre stacks, braking boards, sponsor boards, garages, trees, bushes, rocks and grass.
@@ -43,9 +46,13 @@ While watching a race:
 
 | Key | Action |
 | --- | --- |
-| ← / → | Previous or next driver (or click a name on the board) |
+| ← / → | Previous or next driver (or click a name on the timing ladder) |
 | T | Let the director choose the driver again |
 | C, or 1 – 7 | Camera: auto, TV, helicopter, halo, cockpit, rear, chase |
+| G | Timing ladder: change columns |
+| V | Announcer: voice, subtitles only, off |
+
+During replays, → or Space goes to the next one, ← goes back and Esc skips them all.
 
 On a phone, hold it sideways. Steer with the arrow buttons, or choose **Tilt the phone** under Steering and turn it like a wheel. Slide your thumb up from GAS to use overtake mode. The pause screen has tilt sensitivity and a button to set the level position. Tilt needs a secure (https) page, and iPhones ask for permission first.
 
