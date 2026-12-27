@@ -7,17 +7,21 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 - Race up to 30 AI drivers on the full 2026 F1 calendar, plus two original circuits, Coastline and Ridge Loop.
 - Soft-body cars: bodywork flexes, dents and folds, wings and wheels tear off, and the damage changes how the car drives. Repair it in the pits, or set damage to looks only or off.
 - A colour-coded car in the corner shows fourteen parts wearing separately, from green to red, plus the tread left on each tyre. Wings, nose, suspension and bodywork can be repaired in the pits; the floor, engine, gearbox and diffuser cannot.
-- AI drivers have their own Pace, Qualifying, Racecraft and Aggression ratings. They defend, use the slipstream and pick their moment: late dives and long-range dive bombs, passes around the outside, dummies, and switchbacks when a rival runs in too deep. The more aggressive the driver, the more often and the bolder, and being stuck behind someone wears their patience thin.
-- Soft, medium and hard tyres with wear, pit stops (2 to 3.5 s, with a 5% chance of a fumbled 5 to 7 s stop), and car setup for downforce and drag.
+- AI drivers have their own Pace, Qualifying, Racecraft and Aggression ratings. They defend, use the slipstream and pick their moment: late dives and long-range dive bombs, passes around the outside, dummies, and switchbacks when a rival runs in too deep. The more aggressive the driver, the more often and the bolder, and being stuck behind someone wears their patience thin. Now and then one gets it wrong and runs wide, spins or crashes, and aggressive drivers do so most.
+- Soft, medium and hard tyres with wear, pit stops (2 to 3.5 s, with a 5% chance of a fumbled 5 to 7 s stop).
+- A garage with nineteen settings: wings, final drive, differential, springs, anti-roll bars, ride height, camber, toe, brakes and tyre pressures. It shows what each change does on the circuit you are at, with an estimated lap time, and has ready-made setups and an engineer who works one out for you. Setups are kept for each circuit and used in every mode; front wing and tyre pressures can also change at a pit stop.
+- Race starts with a rev counter: hold the revs in the green zone, which moves with the tyres and the road, and go when the lights go out. Too many revs spin the wheels, too few bog the car down.
+- Sector times in purple (fastest of anyone), green (your best), yellow (slower) and red (much slower), for you, in qualifying and on the timing ladder.
 - Weather that changes during a race: showers build and clear, water collects on the road and in puddles, and a dry line appears where the cars run. Intermediate and wet tyres, aquaplaning, spray, and a forecast on screen. Choose Dry, Local climate, Showers or Rain.
 - Battery management, modelled on the 2026 rules: a 350 kW motor and a 4 MJ battery that recharges under braking, with Recharge, Balanced and Attack modes.
 - Overtake mode: cross a detection line within a second of the car ahead to unlock extra electric power until the next line. AI drivers manage their batteries and use it to attack and defend. It is closed on the opening lap, under yellow flags and the safety car, and in the wet.
 - Qualifying in three sessions, Q1 to Q3, plus yellow flags, penalties and a safety car.
-- Career mode: two-car teams, points, and car development between races.
+- Career mode over as many seasons as you like: two-car teams, points, car development, a reputation, contracts, and offers from better teams when you beat what your car should manage. Drivers change teams, retire and are replaced over the winter, and every season has a new calendar of 6, 8, 12 or 24 races.
+- A page of stats about you: results, overtakes by type, starts, top speed, rivals, records at each circuit, and a driver profile on the same scale as the AI drivers.
 - F1 2026 mode: the 2026 grid of teams and drivers in simplified team colours, with open-wheel cars and an F1-style cockpit view. This is an unofficial fan mode, not affiliated with Formula 1 or any team.
 - Watch a race: AI drivers fill the whole grid and a TV director covers it. It cuts between trackside cameras, a helicopter and onboards, looks for battles, overtakes, pit stops and incidents, and favours the cars near the front. Choose any driver or camera yourself at any time.
 - While watching, a timing ladder down the left side shows every car with intervals, gaps, last laps, tyres and stops, timed every 50 metres. The weather panel only appears when the weather changes or is about to matter.
-- An announcer calls the race: starts, overtakes and how they were done, pit stops, incidents, flags, weather and the last laps, with subtitles. On claude.ai the voice is a Claude voice where that is offered; anywhere else it is the browser's own speech.
+- An announcer calls the race: starts, overtakes and how they were done, pit stops, incidents, flags, weather and the last laps, with subtitles. Its sentences are put together from interchangeable parts, and it remembers the race: who has fought whom, who spun and came back, how the lead changed hands, and what it said would happen. On claude.ai the voice is a Claude voice where that is offered; anywhere else it is the browser's own speech.
 - Slow-motion replays of the best overtakes after the race, from trackside, the helicopter and on board. They play by themselves when you watch a race, and from the results page when you drive.
 - Two chase cameras, bonnet, cockpit and, in F1 mode, a camera above the halo. The cockpit view has working dials and a steering wheel that turns as you steer.
 - Graphics: high dynamic range lighting with colour grading (Natural, TV or Cinematic look), skies and light that suit each circuit, and physically based materials for asphalt, grass, sand, gravel, concrete, carbon fibre and tyres. All textures are generated in code, so there is nothing to download.
@@ -28,7 +32,7 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 
 | Key | Action |
 | --- | --- |
-| W / ↑ | Throttle |
+| W / ↑ | Throttle, and revs on the grid |
 | S / ↓ | Brake, hold to reverse |
 | A / D | Steer |
 | Space | Handbrake |
@@ -58,7 +62,7 @@ On a phone, hold it sideways. Steer with the arrow buttons, or choose **Tilt the
 
 ## Run it locally
 
-Open `index.html` in a browser. It needs an internet connection, because Three.js and the fonts load from public CDNs. Settings and career progress are saved in the browser.
+Open `index.html` in a browser. It needs an internet connection, because Three.js and the fonts load from public CDNs. Settings, setups, stats and career progress are saved in the browser.
 
 ## Hosting
 
