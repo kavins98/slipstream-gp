@@ -15,6 +15,7 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 - Qualifying in three sessions, Q1 to Q3, plus yellow flags, penalties and a safety car.
 - Career mode: two-car teams, points, and car development between races.
 - F1 2026 mode: the 2026 grid of teams and drivers in simplified team colours, with open-wheel cars and an F1-style cockpit view. This is an unofficial fan mode, not affiliated with Formula 1 or any team.
+- Watch a race: AI drivers fill the whole grid and a TV director covers it. It cuts between trackside cameras, a helicopter and onboards, looks for battles, overtakes, pit stops and incidents, and favours the cars near the front. Choose any driver or camera yourself at any time.
 - Two chase cameras, bonnet, cockpit and, in F1 mode, a camera above the halo. The cockpit view has working dials and a steering wheel that turns as you steer.
 - Graphics: high dynamic range lighting with colour grading (Natural, TV or Cinematic look), skies and light that suit each circuit, and physically based materials for asphalt, grass, sand, gravel, concrete, carbon fibre and tyres. All textures are generated in code, so there is nothing to download.
 - Trackside scenery placed by rules and drawn with instancing: spectators, grandstands, debris fences, tyre stacks, braking boards, sponsor boards, garages, trees, bushes, rocks and grass.
@@ -37,6 +38,14 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 | F | Overtake mode, when it is ready |
 | X | Qualifying: end your session |
 | P | Pause |
+
+While watching a race:
+
+| Key | Action |
+| --- | --- |
+| ← / → | Previous or next driver (or click a name on the board) |
+| T | Let the director choose the driver again |
+| C, or 1 – 7 | Camera: auto, TV, helicopter, halo, cockpit, rear, chase |
 
 On a phone, hold it sideways. Steer with the arrow buttons, or choose **Tilt the phone** under Steering and turn it like a wheel. Slide your thumb up from GAS to use overtake mode. The pause screen has tilt sensitivity and a button to set the level position. Tilt needs a secure (https) page, and iPhones ask for permission first.
 
