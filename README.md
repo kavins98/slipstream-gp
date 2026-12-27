@@ -5,6 +5,8 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 ## Features
 
 - Race up to 30 AI drivers on the full 2026 F1 calendar, plus two original circuits, Coastline and Ridge Loop.
+- Fourteen legendary circuits from outside the calendar: Le Mans, the Daytona road course and oval, the Indianapolis oval, the Nürburgring Nordschleife, Bathurst, Laguna Seca, Sebring, Road America, Watkins Glen, Brands Hatch, Fuji, Mugello and Imola. They follow real maps and real terrain heights, from Bathurst's mountain to the Corkscrew.
+- Banked turns that hold the car at speed, up to 31 degrees at Daytona.
 - Soft-body cars: bodywork flexes, dents and folds, wings and wheels tear off, and the damage changes how the car drives. Repair it in the pits, or set damage to looks only or off.
 - A colour-coded car in the corner shows fourteen parts wearing separately, from green to red, plus the tread left on each tyre. Wings, nose, suspension and bodywork can be repaired in the pits; the floor, engine, gearbox and diffuser cannot.
 - AI drivers have their own Pace, Qualifying, Racecraft and Aggression ratings. They defend, use the slipstream and pick their moment: late dives and long-range dive bombs, passes around the outside, dummies, and switchbacks when a rival runs in too deep. The more aggressive the driver, the more often and the bolder, and being stuck behind someone wears their patience thin. Now and then one gets it wrong and runs wide, spins or crashes, and aggressive drivers do so most.
@@ -26,6 +28,7 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 - Team orders: ask your teammate to let you past or to hold position. Calm drivers usually agree and aggressive ones often refuse. The team can also ask you to move over, and in a career it remembers what you did. AI teams give orders to each other too.
 - Career mode over as many seasons as you like: two-car teams, points, car development, a reputation, contracts, and offers from better teams when you beat what your car should manage. Drivers change teams, retire and are replaced over the winter, and every season has a new calendar of 6, 8, 12 or 24 races.
 - Career car development: spend development points on any of the thirteen ratings. The better a part is, the more the next step costs. Rival teams develop their cars too, and new cars every winter shuffle the order.
+- Career calendars: the F1 calendar, only the legendary circuits, or a mix of both, with 6 to 24 races a season.
 - Career staff: hire a race engineer, technical director, pit crew chief and commercial manager from a list that keeps changing. Better people cost more and bring less tyre wear, more development points, quicker and safer stops, or better sponsor money.
 - Career sponsors: one main sponsor and two partners, each with a payment per race and a bonus for a goal such as finishing in the top five, beating your teammate or setting the fastest lap. Miss too many in a row and they leave. The budget pays the wages, transfers and extra development points.
 - Career transfers: after each season you choose who drives next to you, and then the other teams fill their seats with the drivers whose contracts are up.
@@ -86,4 +89,6 @@ Open `index.html` in a browser. It needs an internet connection, because Three.j
 
 ## Credits
 
-F1 circuit outlines are adapted from [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits) (MIT License, © Tomislav Bacinger).
+F1 circuit outlines are adapted from [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits) (MIT License, © Tomislav Bacinger). So are Mugello and Imola.
+
+The outlines of the other legendary circuits are made from map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). That licence also covers the outline data derived from it in `index.html`. Heights come from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) open dataset, which combines public sources such as SRTM and USGS 3DEP.
