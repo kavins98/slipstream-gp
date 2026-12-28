@@ -38,6 +38,8 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 - Career transfers: after each season you choose who drives next to you, and then the other teams fill their seats with the drivers whose contracts are up.
 - A page of stats about you: results, overtakes by type, starts, top speed, rivals, records at each circuit, and a driver profile on the same scale as the AI drivers.
 - F1 2026 mode: the 2026 grid of teams and drivers in simplified team colours, with open-wheel cars and an F1-style cockpit view. This is an unofficial fan mode, not affiliated with Formula 1 or any team.
+- Watch career: the same career, but your driver races by themselves and you watch it on TV. You pick a real 2026 driver, look after a driver of your own or found a team, and make every decision around it: training, car development, staff, sponsors, contracts, transfers and interviews. It has its own save next to the career you drive.
+- The pit wall in a watch career: call your driver in and choose the tyres, tell them to stay out, push or save the tyres, swap the two cars or hold positions, and ask for gaps and tyre life. Before the race you choose the starting tyres, the pace, who decides on pit stops, and whether to see qualifying. Races run at 1×, 2× or 4× speed, or skip straight to the result.
 - Watch a race: AI drivers fill the whole grid and a TV director covers it. It cuts between trackside cameras, a helicopter and onboards, looks for battles, overtakes, pit stops and incidents, and favours the cars near the front. Choose any driver or camera yourself at any time.
 - While watching, a timing ladder down the left side shows every car with intervals, gaps, last laps, tyres and stops, timed every 50 metres. The weather panel only appears when the weather changes or is about to matter.
 - An announcer calls the race: starts, overtakes and how they were done, pit stops, incidents, flags, weather and the last laps, with subtitles. Its sentences are put together from interchangeable parts, and it remembers the race: who has fought whom, who spun and came back, how the lead changed hands, and what it said would happen. On claude.ai the voice is a Claude voice where that is offered; anywhere else it is the browser's own speech.
@@ -72,10 +74,12 @@ While watching a race:
 | Key | Action |
 | --- | --- |
 | ← / → | Previous or next driver (or click a name on the timing ladder) |
-| T | Let the director choose the driver again |
+| T | Let the director choose the driver again (in a watch career: switch between that and your own driver) |
 | C, or 1 – 7 | Camera: auto, TV, helicopter, halo, cockpit, rear, chase |
 | G | Timing ladder: change columns |
 | V | Announcer: voice, subtitles only, off |
+| R, then a number | Watch career: pit wall |
+| F | Watch career: speed 1×, 2×, 4× |
 
 During replays, → or Space goes to the next one, ← goes back and Esc skips them all.
 
