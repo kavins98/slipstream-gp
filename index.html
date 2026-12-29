@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#111214,#f3f4f6);--mute:light-dark(#5b6068,#a3a8b0);--panel:light-dark(rgba(255,255,255,.9),rgba(18,20,23,.88));--line:light-dark(#d9dce1,#2c3036);--red:#e10600;--hi:light-dark(#f1f2f4,#1f2227);--sl:max(12px,env(safe-area-inset-left));--sr:max(12px,env(safe-area-inset-right));--st:max(12px,env(safe-area-inset-top));--sb:max(12px,env(safe-area-inset-bottom))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}input[type=range]{touch-action:pan-y}
 html,body{height:100%}
 body{margin:0;background:#9cc3e4;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -329,6 +329,7 @@ tr.me td{background:var(--red);color:#fff}
 .rtst{display:flex;align-items:center;gap:10px;margin-top:6px;min-height:36px}.rtst span{flex:1;font-size:13px;line-height:1.35;color:var(--mute)}.rtst .mini{min-height:36px;margin:0;flex:none}
 @media (max-width:700px),(max-height:500px){.cal{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x pan-y;scrollbar-width:none;margin-right:-16px}.cal span{flex:none}}
 @media (max-height:500px) and (orientation:landscape){.fcb:not(.dry){display:grid;grid-template-columns:1fr 1.1fr;gap:0 20px;align-items:end}.fcb:not(.dry) h3{margin:0}.fcb:not(.dry) .sub{grid-row:2;align-self:start;font-size:14px}.fcb .fcs{grid-row:1/3;grid-column:2;margin:0}}
+@media (pointer:coarse){select,input:not([type=range]):not([type=color]){font-size:max(16px,1em)!important}}
 /* upgrade packages */
 .fxs{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:13.5px;line-height:1.3}.fxs b{font:800 17px/1 "Saira Condensed";font-variant-numeric:tabular-nums}.fxs span{white-space:nowrap}
 .csr.now{grid-template-columns:minmax(0,104px) 1fr 24px 26px}.csr.now i:last-child{font:700 14px/1 "Saira Condensed";font-variant-numeric:tabular-nums}.wsh{margin:12px 0 6px}p.wsh{font-size:14px}
@@ -2970,6 +2971,16 @@ function wxNeed(){if(!WX.kind)return false;const r=WX.rain,f=wxFore(),k=WXN(r)+W
  into this page, which always works. If one of them refuses, stays silent or has used up its allowance, the next one says the line. The words are always on screen
  as well. A viewer who turns reading aloud off for this page, or presses Stop, gets words only. */
 const VO={k:'none',t:null,tok:0,busy:false,who:'',by:'',hold:0,drawn:false,on:true,v:null,off:false,hush:false,y:!!(window.speechSynthesis&&window.SpeechSynthesisUtterance),yo:false,yb:0,spoke:false,fails:[]};
+/* ---------- no zoom on a double tap ----------
+ touch-action in the styles does this in most browsers, but iPhones do not always follow it inside a frame. So the second of two quick taps is taken
+ away from the browser and handed to the page as a click, and fast tapping still counts every tap. Fields keep the browser's own way */
+{const on=new Map();let last=-1e4;
+ document.addEventListener('touchstart',e=>{for(const t of e.changedTouches)on.set(t.identifier,[e.timeStamp,t.clientX,t.clientY])},{passive:true,capture:true});
+ document.addEventListener('touchcancel',e=>{for(const t of e.changedTouches)on.delete(t.identifier)},{passive:true,capture:true});
+ document.addEventListener('touchend',e=>{const t=e.changedTouches[0],n=e.timeStamp,o=on.get(t.identifier),g=e.target;for(const q of e.changedTouches)on.delete(q.identifier);
+  if(!o||n-o[0]>450||Math.hypot(t.clientX-o[1],t.clientY-o[2])>12)return;const again=n-last<500;last=n;
+  if(!again||!e.cancelable||g.closest&&g.closest('select,input,textarea'))return;
+  e.preventDefault();if(g.isConnected)g.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:t.clientX,clientY:t.clientY}))},{passive:false})}
 function voInit(){voKind();if(window.claude&&claude.use)try{claude.use('tts').then(t=>{if(!t)return;VO.t=t;try{t.onSound&&t.onSound(e=>{VO.drawn=e.drawn;VO.on=e.on;voKind()})}catch(e){}try{t.onState&&t.onState(e=>{if(e.state==='speaking')VO.spoke=true;else if(e.state==='idle'&&e.reason==='not_granted'){VO.off=true;voKind()}else if(e.state==='idle'&&e.reason==='viewer_stopped'&&VO.spoke&&!VO.drawn){VO.hush=true;annUI()}})}catch(e){}if(W)voSlot(true);voKind()},()=>{})}catch(e){}
  // sound may only begin after a tap or a key: the first one wakes up everything that can speak
  for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,voWake,{capture:true,passive:true})}
