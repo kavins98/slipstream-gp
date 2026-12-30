@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Slipstream GP</title>
 <meta name="claude:search" content="A 3D racing game in the browser with up to 30 computer-controlled rivals, on the 2026 F1 calendar, two original circuits and 14 legendary ones such as Le Mans and Daytona. Plan your tyre strategy before the race, with a forecast and recommended plans. Has changing weather, tyre temperatures, battery and overtake modes, qualifying, safety cars, red flags, crash damage, a spoken team radio, an F1 2026 mode, a career to drive or just watch, with upgrade packages, staff, sponsors and your own team, and a watch mode with TV cameras, an announcer and replays. Play with a keyboard, or on a phone with buttons or tilt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2972,15 +2972,23 @@ function wxNeed(){if(!WX.kind)return false;const r=WX.rain,f=wxFore(),k=WXN(r)+W
  as well. A viewer who turns reading aloud off for this page, or presses Stop, gets words only. */
 const VO={k:'none',t:null,tok:0,busy:false,who:'',by:'',hold:0,drawn:false,on:true,v:null,off:false,hush:false,y:!!(window.speechSynthesis&&window.SpeechSynthesisUtterance),yo:false,yb:0,spoke:false,fails:[]};
 /* ---------- no zoom on a double tap ----------
- touch-action in the styles does this in most browsers, but iPhones do not always follow it inside a frame. So the second of two quick taps is taken
- away from the browser and handed to the page as a click, and fast tapping still counts every tap. Fields keep the browser's own way */
-{const on=new Map();let last=-1e4;
- document.addEventListener('touchstart',e=>{for(const t of e.changedTouches)on.set(t.identifier,[e.timeStamp,t.clientX,t.clientY])},{passive:true,capture:true});
+ Three things together, because no single one works on every phone: the viewport line forbids zooming (apps and Android follow it, Safari does not),
+ touch-action forbids it in the styles, and here the game takes the touch as it lands, before the phone can make a gesture of it. Where a finger can
+ scroll something, only the second of two quick taps is taken. A touch that is taken gives no click of its own, so the page sends one when the finger
+ lifts. Fields and links are always left alone */
+{const on=new Map(),OWN='select,input,textarea,a[href]',HIT='button,label,summary,[role=button]';let last=-1e4,lx=0,ly=0;
+ const near=(e,q)=>e.closest?e.closest(q):null,rolls=e=>{let v,h;for(;e&&e!==document.body;e=e.parentElement){const s=getComputedStyle(e);if(!v&&/auto|scroll/.test(s.overflowY)&&e.scrollHeight>e.clientHeight+1)v=e;if(!h&&/auto|scroll/.test(s.overflowX)&&e.scrollWidth>e.clientWidth+1)h=e}return v||h?{v,h}:null};
+ document.addEventListener('touchstart',e=>{const n=e.timeStamp;let take=false;for(const t of e.changedTouches){const g=t.target;if(near(g,OWN)){take=false;break}
+   if(n-last<400&&Math.hypot(t.clientX-lx,t.clientY-ly)<70||!rolls(g))take=true}
+  if(take){e.preventDefault();const f=document.activeElement;if(f&&f.matches('input[type=text]'))f.blur()}
+  for(const t of e.changedTouches)on.set(t.identifier,{n,x:t.clientX,y:t.clientY,px:t.clientX,py:t.clientY,g:t.target,k:take&&e.defaultPrevented,r:take&&rolls(t.target),m:0})},{passive:false,capture:true});
+ // a taken touch that turns out to be a flick: scroll by hand
+ document.addEventListener('touchmove',e=>{for(const t of e.changedTouches){const o=on.get(t.identifier);if(!o||!o.k||!o.r)continue;if(!o.m&&Math.hypot(t.clientX-o.x,t.clientY-o.y)<10)continue;o.m=1;if(o.r.v)o.r.v.scrollTop-=t.clientY-o.py;if(o.r.h)o.r.h.scrollLeft-=t.clientX-o.px;o.px=t.clientX;o.py=t.clientY}},{passive:true,capture:true});
  document.addEventListener('touchcancel',e=>{for(const t of e.changedTouches)on.delete(t.identifier)},{passive:true,capture:true});
- document.addEventListener('touchend',e=>{const t=e.changedTouches[0],n=e.timeStamp,o=on.get(t.identifier),g=e.target;for(const q of e.changedTouches)on.delete(q.identifier);
-  if(!o||n-o[0]>450||Math.hypot(t.clientX-o[1],t.clientY-o[2])>12)return;const again=n-last<500;last=n;
-  if(!again||!e.cancelable||g.closest&&g.closest('select,input,textarea'))return;
-  e.preventDefault();if(g.isConnected)g.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:t.clientX,clientY:t.clientY}))},{passive:false})}
+ document.addEventListener('touchend',e=>{const n=e.timeStamp;for(const t of e.changedTouches){const o=on.get(t.identifier);if(!o)continue;on.delete(t.identifier);const d=Math.hypot(t.clientX-o.x,t.clientY-o.y),q=n-o.n;
+   if(d<20&&q<800&&!o.m){last=n;lx=t.clientX;ly=t.clientY}
+   if(!o.k)continue;if(e.cancelable)e.preventDefault();if(!o.g.isConnected||q>1200||o.m)continue;
+   const b=near(o.g,HIT),u=document.elementFromPoint(t.clientX,t.clientY);if(b?u&&b.contains(u):d<20)o.g.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:t.clientX,clientY:t.clientY}))}},{passive:false})}
 function voInit(){voKind();if(window.claude&&claude.use)try{claude.use('tts').then(t=>{if(!t)return;VO.t=t;try{t.onSound&&t.onSound(e=>{VO.drawn=e.drawn;VO.on=e.on;voKind()})}catch(e){}try{t.onState&&t.onState(e=>{if(e.state==='speaking')VO.spoke=true;else if(e.state==='idle'&&e.reason==='not_granted'){VO.off=true;voKind()}else if(e.state==='idle'&&e.reason==='viewer_stopped'&&VO.spoke&&!VO.drawn){VO.hush=true;annUI()}})}catch(e){}if(W)voSlot(true);voKind()},()=>{})}catch(e){}
  // sound may only begin after a tap or a key: the first one wakes up everything that can speak
  for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,voWake,{capture:true,passive:true})}
