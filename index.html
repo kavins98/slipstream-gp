@@ -5056,11 +5056,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lbe]');if(
 /* sending */
 const lbWait=()=>[...Object.entries(LBS.d).filter(([k,q])=>q.v&&!q.s&&+k>=dayNow()-1).map(([k,q])=>['d'+k,q]),...Object.entries(LBS.l).filter(([,q])=>!q.s).map(([k,q])=>['l'+k,q])];
 function lbGo(){if(LB.st==='idle'){if(LBS.n||DR||S.mt==='daily')lbInit()}else lbPush()}
-async function lbPush(n=0){if(LB.st!=='on'||!LBS.n||LB.ro)return;if(LB.busy){LB.again=true;return}const P=lbWait();if(!P.length)return;LB.busy=true;LB.again=false;let retry=false;const sent=P.map(([b,q])=>[b,q,q.v,b[0]==='d'?MDC[q.m]:q.x]),name=LBS.n;
+async function lbPush(n=0){if(LB.st!=='on'||!LBS.n||LB.ro)return;if(LB.busy){LB.again=true;return}const P=lbWait();if(!P.length)return;LB.busy=true;LB.again=false;LB.bad=0;let retry=false;const sent=P.map(([b,q])=>[b,q,q.v,b[0]==='d'?MDC[q.m]:q.x]),name=LBS.n;
  try{if(LB.kind==='art'){const ref=LB.db.doc('lb/'+LB.me),s=await ref.get();if(!s.exists&&s.metadata&&s.metadata.fromCache)throw{code:'unavailable'};
    const o=s.exists?JSON.parse(JSON.stringify(s.data())):{},d=o.d&&typeof o.d==='object'?o.d:{},l=o.l&&typeof o.l==='object'?o.l:{};for(const[b,,v,x]of sent){const m=b[0]==='d'?d:l,k=b.slice(1);if(!Array.isArray(m[k])||!(m[k][0]<=v))m[k]=[v,x]}for(const k in d)if(+k<dayNow()-30)delete d[k];
-   await ref.set({n:name,d,l});for(const[,q,v]of sent)if(q.v===v)q.s=1;LB.bad=0}
-  else for(const[b,q,v,x]of sent){const r=await fetch(LB.url+b+'/runs/'+LB.me,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{n:{stringValue:name},v:{integerValue:String(v)},x:{stringValue:x||''}}})});if(r.ok){if(q.v===v)q.s=1;LB.bad=0;LB.rows.delete(b)}else if(r.status===403||r.status===400){q.s=2;if(b[0]==='d')LB.bad=1}else retry=true}}
+   await ref.set({n:name,d,l});for(const[,q,v]of sent)if(q.v===v)q.s=1}
+  else for(const[b,q,v,x]of sent){const r=await fetch(LB.url+b+'/runs/'+LB.me,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{n:{stringValue:name},v:{integerValue:String(v)},x:{stringValue:x||''}}})});if(r.ok){if(q.v===v)q.s=1;LB.rows.delete(b)}else if(r.status===403||r.status===400){q.s=2;if(b[0]==='d')LB.bad=1}else retry=true}}
  catch(e){const k=e&&e.code;if(k==='invalid_argument')LB.ro=true;else if(k==='quota_exceeded')LB.bad=1;else retry=k!=='revoked'}
  LB.busy=false;if(name!==LBS.n)LB.again=true;lbSave();lbDraw();if(LB.again)lbPush();else if(retry&&n<4)setTimeout(lbPush,2500*2**n+Math.random()*1500,n+1)}
 addEventListener('online',()=>lbPush());
