@@ -24,6 +24,8 @@ A 3D racing game that runs in the browser. It is a single static page (`index.ht
 - AI strategy works out the whole race ahead: tyre wear, pit time, traffic and the forecast. Teams compare stopping now with waiting, switch between slicks, intermediates and wets as the road changes, and do not all gamble the same way.
 - Battery management, modelled on the 2026 rules: a 350 kW motor and a 4 MJ battery that recharges under braking, with Recharge, Balanced and Attack modes.
 - Overtake mode: cross a detection line within a second of the car ahead to unlock extra electric power until the next line. AI drivers manage their batteries and use it to attack and defend. It is closed on the opening lap, under yellow flags and the safety car, and in the wet.
+- A daily challenge: one race a day, generated from the date, so everyone gets the same circuit, car, grid, rivals, weather and tyres. Six kinds take turns: charge from the back, sprint, hold the lead from pole, a duel, a perfect lap and a time trial, often with a twist such as worn tyres, no battery or more power. Three attempts count, then you can practise. There are bronze, silver and gold medals, and it changes at midnight UTC.
+- An online leaderboard for the daily challenge, with the last two weeks, and for the best clean laps on every circuit, with separate boards for the fictional cars and the F1 cars. See [Online leaderboard](#online-leaderboard) to switch it on for your own site.
 - Qualifying in three sessions, Q1 to Q3, plus yellow flags, penalties and a safety car.
 - No overtaking under yellow flags or behind the safety car, for you and the AI alike. Whoever gains a place has to give it back or gets 5 seconds (yellow) or 10 (safety car). Lift, and the car you passed by accident comes straight back past. AI drivers get it wrong now and then, bold ones more often, and some take the penalty.
 - Red flags: a bad enough crash stops the race. Cars are repaired, you choose tyres and can change the setup, and everyone lines up again for a second standing start.
@@ -98,6 +100,16 @@ Open `index.html` in a browser. It needs an internet connection, because Three.j
 **GitHub Pages:** go to Settings → Pages and set Source to "Deploy from a branch", Branch to `main`, and folder to `/ (root)`. The game then appears at `https://<user>.github.io/slipstream-gp/`.
 
 **Render:** create a new Static Site from this repository with an empty build command and publish directory `.`. You can also use the included `render.yaml` blueprint.
+
+## Online leaderboard
+
+A static site cannot store anything by itself, so the leaderboard needs a small free database. Without one the daily challenge still works, and results stay on each player's device.
+
+1. Create a project at [console.firebase.google.com](https://console.firebase.google.com). The free Spark plan is enough. Then choose Firestore Database and create a database named `(default)`, in production mode.
+2. Open the Rules tab there, paste in the contents of `firestore.rules` from this repository, and publish.
+3. Put the project ID into `leaderboard.json`, for example `{ "project": "my-racing-game" }`, and push.
+
+The project ID is not a secret, and no key is needed. The rules let anyone read the boards and add a result, and replace a result only with a better one. Races are timed in the player's browser, so someone with technical skills could send in a made-up time. You can delete such entries in the Firebase console, under `boards`.
 
 ## Credits
 

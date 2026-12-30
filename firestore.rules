@@ -1,0 +1,26 @@
+// Rules for the leaderboard of Slipstream GP. Paste them into Firestore, tab "Rules", and publish.
+// Everyone can read the boards. A result can be added, and replaced only by a better one. Nothing can be deleted from the game.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /boards/{board}/runs/{player} {
+      allow read: if true;
+      allow create: if ok(board, player, request.resource.data);
+      allow update: if ok(board, player, request.resource.data) && request.resource.data.v <= resource.data.v;
+    }
+    function ok(board, player, d) {
+      return player.matches('^[a-z0-9]{16}$')
+        && d.keys().hasOnly(['n', 'v', 'x']) && d.keys().hasAll(['n', 'v', 'x'])
+        && d.n is string && d.n.size() >= 2 && d.n.size() <= 16
+        && d.x is string && d.x.size() <= 30
+        && d.v is int && d.v >= 10000 && d.v < 1000000000
+        && (board.matches('^l[0-9]{1,2}-[01]$') || today(board));
+    }
+    // a daily challenge can only be posted on its own day, with some hours to spare
+    function today(board) {
+      return board.matches('^d[0-9]{5}$')
+        && int(board.split('d')[1]) * 86400000 < request.time.toMillis() + 7200000
+        && (int(board.split('d')[1]) + 2) * 86400000 > request.time.toMillis();
+    }
+  }
+}

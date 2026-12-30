@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Slipstream GP</title>
-<meta name="claude:search" content="A 3D racing game in the browser with up to 30 computer-controlled rivals, on the 2026 F1 calendar, two original circuits and 14 legendary ones such as Le Mans and Daytona. Plan your tyre strategy before the race, with a forecast and recommended plans. Has changing weather, tyre temperatures, battery and overtake modes, qualifying, safety cars, red flags, crash damage, a spoken team radio, an F1 2026 mode, a career to drive or just watch, with upgrade packages, staff, sponsors and your own team, and a watch mode with TV cameras, an announcer and replays. Play with a keyboard, or on a phone with buttons or tilt.">
+<meta name="claude:search" content="A 3D racing game in the browser with up to 30 computer-controlled rivals, on the 2026 F1 calendar, two original circuits and 14 legendary ones such as Le Mans and Daytona. A new random daily challenge, the same for everyone, and an online leaderboard for it and for the best laps on every circuit. Has tyre strategy, changing weather, battery and overtake modes, qualifying, safety cars, crash damage, a spoken team radio, an F1 2026 mode, a career to drive or watch, and a watch mode with TV cameras, an announcer and replays. Play with a keyboard, or on a phone with buttons or tilt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -331,6 +331,22 @@ tr.me td{background:var(--red);color:#fff}
 @media (max-width:700px),(max-height:500px){.cal{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x pan-y;scrollbar-width:none;margin-right:-16px}.cal span{flex:none}}
 @media (max-height:500px) and (orientation:landscape){.fcb:not(.dry){display:grid;grid-template-columns:1fr 1.1fr;gap:0 20px;align-items:end}.fcb:not(.dry) h3{margin:0}.fcb:not(.dry) .sub{grid-row:2;align-self:start;font-size:14px}.fcb .fcs{grid-row:1/3;grid-column:2;margin:0}}
 @media (pointer:coarse){select,input:not([type=range]):not([type=color]){font-size:max(16px,1em)!important}}
+/* the daily challenge and the leaderboards */
+.dh span{white-space:nowrap}.mD{display:none}.mm[data-m=daily] .mD{display:grid;gap:14px}.dcd h3{font-size:30px;line-height:1.05;margin:2px 0 8px}.dcd p{margin:0 0 10px;font-size:15px}.dh{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}.dcd .dtw{border-left:4px solid var(--red);padding:2px 0 2px 10px}
+.dfx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:0 0 12px;font-size:14px}.dfx>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.dfx dt{color:var(--mute)}.dfx dd{margin:0;text-align:right;font-weight:600}
+.dmd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dmd>div{background:var(--hi);border-radius:8px;padding:8px 10px}.dmd b{display:block;margin-top:5px;font:800 19px/1.1 "Saira Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.mdl{display:inline-block;font:700 13px/1 Inter,system-ui,sans-serif;font-style:normal;border-radius:5px;padding:4px 7px;background:var(--hi);color:var(--ink)}.mdl.g{background:#f2c230;color:#2b1f00}.mdl.s{background:#c3cad3;color:#1c2126}.mdl.b{background:#c98a54;color:#241100}
+.dcd .dyou{margin:12px 0 0}.dyou span{float:right;color:var(--mute);font-size:14px}.lbh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}.lbh h3{margin:0!important}.lbh .mini{white-space:nowrap;margin:0}
+.lbl{list-style:none;margin:0;padding:0;font-size:15px}.lbl li{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:10px;align-items:center;min-height:38px;padding:0 10px;border-top:1px solid var(--line)}.lbl li:first-child{border-top:0}.lbl b{font:800 19px/1 "Saira Condensed",sans-serif;text-align:right}.lbl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbl small{color:var(--mute);font-size:13px}.lbl em{font:700 18px/1 "Saira Condensed",sans-serif;font-variant-numeric:tabular-nums}.lbl li .mdl{width:14px;height:14px;padding:0;border-radius:50%}.lbl li.me{background:var(--hi);border-radius:8px;box-shadow:inset 3px 0 0 var(--red)}.lbl li.gap{display:block;min-height:0;line-height:1;padding:0 0 6px 32px;color:var(--mute);border:0}
+.lbs{margin:8px 0 0;font-size:14px;color:var(--mute)}.lbs b{color:var(--ink)}.lbe{margin:4px 0;font-size:15px}.lbf{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:end;margin-top:12px}.lbf label{font-size:14px;font-weight:600;display:grid;gap:6px;margin:0}.lbf input{min-height:46px;width:100%;border:1px solid var(--line);background:var(--hi);color:var(--ink);border-radius:8px;padding:0 12px;font:600 17px Inter,system-ui,sans-serif}.lbf button{min-height:46px;padding:0 18px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700}.lbf small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.35}
+#lbp{z-index:32;background:rgba(0,0,0,.5)}#lbp .panel.mm{width:min(720px,100%);height:min(100%,900px)}.lbd{display:flex;align-items:center;gap:10px;margin:0 0 12px}.lbd>div{flex:1;text-align:center}.lbd b{display:block;font:800 22px/1.1 "Saira Condensed",sans-serif}.lbd span{font-size:14px;color:var(--mute)}.lbd .mini{min-width:48px;min-height:44px;margin:0;font-size:22px}
+#resDay{display:grid;gap:12px;margin:0 0 14px}#resDay[hidden]{display:none}.drs p{margin:0;font-size:16px;line-height:1.5}#results.solo table{display:none}
+.lbk{display:flex;align-items:center;justify-content:space-between;gap:8px}.lbk .mini{margin:0 0 6px}
+@media (max-width:600px){#lbp{padding:0}#lbp .panel.mm{height:100%}.mtabs button{font-size:clamp(16px,4.7vw,20px);padding:0 2px}}
+@media (max-width:420px){.dfx{grid-template-columns:1fr}}
+@media (max-height:500px) and (orientation:landscape){.mm[data-m=daily] .mD{grid-template-columns:1.15fr 1fr;align-items:start}.dcd h3{font-size:26px}}
+@media (max-width:760px) and (orientation:landscape){.mm[data-m=daily] .mD{grid-template-columns:1fr 1fr;gap:10px}.mD .lbl li{grid-template-columns:20px minmax(0,1fr) auto auto;gap:7px;padding:0 6px}.mD .lbl em{font-size:16px}.mD .cbox{padding:12px}}
+.lbk label{font-size:14px!important;font-weight:600!important;margin:0!important}
 /* upgrade packages */
 .fxs{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:13.5px;line-height:1.3}.fxs b{font:800 17px/1 "Saira Condensed";font-variant-numeric:tabular-nums}.fxs span{white-space:nowrap}
 .csr.now{grid-template-columns:minmax(0,104px) 1fr 24px 26px}.csr.now i:last-child{font:700 14px/1 "Saira Condensed";font-variant-numeric:tabular-nums}.wsh{margin:12px 0 6px}p.wsh{font-size:14px}
@@ -345,11 +361,11 @@ tr.me td{background:var(--red);color:#fff}
 <div id="menu">
  <div class="panel mm" data-m="race">
   <header class="mhead"><h1>Slipstream GP</h1><button id="statsBtn" class="mini" type="button" disabled>Your stats</button><div class="clr"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></div></header>
-  <div class="mtabs" id="mTabs" role="tablist" aria-label="Main menu"><button type="button" role="tab" data-v="race">Race</button><button type="button" role="tab" data-v="career">Career</button><button type="button" role="tab" data-v="watch">Watch</button><button type="button" role="tab" data-v="opts">Options</button></div>
+  <div class="mtabs" id="mTabs" role="tablist" aria-label="Main menu"><button type="button" role="tab" data-v="race">Race</button><button type="button" role="tab" data-v="daily">Daily<u id="dayDot" hidden></u></button><button type="button" role="tab" data-v="career">Career</button><button type="button" role="tab" data-v="watch">Watch</button><button type="button" role="tab" data-v="opts">Options</button></div>
   <div class="pscr" id="mBody">
    <section class="mg mRW">
     <h3>The race</h3>
-    <div class="field w2"><label for="trackSel">Circuit</label><select id="trackSel" class="sel"></select><p class="sub note" id="trkInfo" hidden></p></div>
+    <div class="field w2"><div class="lbk"><label for="trackSel">Circuit</label><button type="button" class="mini" id="lbTrk">Best laps here</button></div><select id="trackSel" class="sel"></select><p class="sub note" id="trkInfo" hidden></p></div>
     <div class="field"><div class="lab">Grid</div><div class="seg" id="f1Seg"><button type="button" data-v="0">Fictional field</button><button type="button" data-v="1">F1 2026</button></div></div>
     <div class="field" id="f1Row"><label for="f1drv">Drive as</label><select id="f1drv"></select><p class="sub note">11 teams, 22 drivers. Unofficial fan mode, not affiliated with Formula 1 or any team.</p></div>
     <div class="field" id="botsRow"><label for="bots">Bots <output id="botsOut">15</output></label><input id="bots" type="range" min="0" max="30" step="1" value="15"></div>
@@ -362,6 +378,7 @@ tr.me td{background:var(--red);color:#fff}
     <div class="field mR"><div class="lab">Setup</div><button id="suBtn" class="wide" type="button">Open the garage</button><p class="sub note" id="setupInfo"></p></div>
     <details class="field w2 mR" id="carBox"><summary><span>Car ratings</span><output id="carOv"></output></summary><p class="sub note" id="carNote"></p><div id="carBars"></div><button id="carCmp" class="wide" type="button">Compare all cars</button></details>
    </section>
+   <section class="mD" id="mD"></section>
    <section class="mC">
     <article class="cbox"><h3>Career</h3><p>You are the driver. Win races, develop the car with upgrade packages, sign staff and sponsors, and move up to better teams.</p><p class="mst" id="cSt"></p><button id="careerBtn" class="big" type="button" disabled>Career mode</button></article>
     <article class="cbox"><h3>Watch career</h3><p>You run the career of a driver who races by themselves. Make the decisions between the races, then call the strategy from the pit wall.</p><p class="mst" id="wSt"></p><button id="wcarBtn" class="big" type="button" disabled>Watch career</button></article>
@@ -468,13 +485,14 @@ tr.me td{background:var(--red);color:#fff}
 
 <div id="pause" class="over" hidden><div class="panel"><h2>Paused</h2><p class="sub" id="pauseInfo"></p><div class="tchOnly pt" hidden><div class="field"><div class="lab">Steering</div><div class="seg" id="steerSeg2"><button type="button" data-v="0">Buttons</button><button type="button" data-v="1">Tilt the phone</button></div></div><div class="field tiltOnly" hidden><div class="lab">Tilt sensitivity</div><div class="seg" id="tsSeg2"><button type="button" data-v="0">Low</button><button type="button" data-v="1">Medium</button><button type="button" data-v="2">High</button></div></div><p class="sub note" id="tiltMsg2" hidden></p></div><div class="btns"><button class="p" id="resume" type="button">Resume</button><button id="centre" type="button" hidden>Set level here</button><button id="skipRace" type="button" hidden>Skip to the result</button><button id="restart" type="button">Restart race</button><button id="pSetup" type="button">Car setup</button><button id="quit" type="button">Main menu</button></div></div></div>
 
-<div id="results" class="over" hidden><div class="panel"><h2 id="resTitle">Finished</h2><p class="sub" id="resSub"></p><p class="sub" id="resMe" hidden></p><div style="overflow-x:auto"><table><thead><tr><th>Pos</th><th>Driver</th><th class="n">Time</th><th class="n">Best lap</th><th class="n">Pen</th><th class="n">Stops</th><th>Tyres</th><th>Style</th></tr></thead><tbody id="resBody"></tbody></table></div><div class="btns"><button class="p" id="again" type="button">Race again</button><button id="rvBtn" type="button" hidden>Overtake replays</button><button id="toMenu" type="button">Main menu</button></div></div></div>
+<div id="results" class="over" hidden><div class="panel"><h2 id="resTitle">Finished</h2><p class="sub" id="resSub"></p><p class="sub" id="resMe" hidden></p><div id="resDay" hidden></div><div style="overflow-x:auto"><table><thead><tr><th>Pos</th><th>Driver</th><th class="n">Time</th><th class="n">Best lap</th><th class="n">Pen</th><th class="n">Stops</th><th>Tyres</th><th>Style</th></tr></thead><tbody id="resBody"></tbody></table></div><div class="btns"><button class="p" id="again" type="button">Race again</button><button id="rvBtn" type="button" hidden>Overtake replays</button><button id="toMenu" type="button">Main menu</button></div></div></div>
 
 <div id="qres" class="over" hidden><div class="panel"><h2 id="qTitle">Q1</h2><p class="sub" id="qSub"></p><div style="overflow-x:auto"><table><thead><tr><th>Pos</th><th>Driver</th><th class="n">Best lap</th><th class="n">Gap</th><th class="n">S1</th><th class="n">S2</th><th class="n">S3</th><th></th></tr></thead><tbody id="qBody"></tbody></table></div><div class="btns"><button class="p" id="qNext" type="button">Start Q2</button><button id="qSetup" type="button">Car setup</button><button id="qSkip" type="button">Skip to the race</button><button id="qMenu" type="button">Main menu</button></div></div></div>
 
 <div id="setup" class="over" hidden><div class="panel"><h2 id="suT">Car setup</h2><p class="sub" id="suSub" style="margin-bottom:12px"></p><div class="chips" id="suPre"></div><div class="sug"><div><div class="seg" id="suTabs"></div><div id="suRows"></div></div><div><div class="cbox"><h3>What it does here</h3><div id="suR"></div><div class="blc"><div class="lh"><span>Pushes wide</span><span>Rear steps out</span></div><div class="bl"><em id="suB1">Slow corners</em></div><div class="bl"><em id="suB2">Fast corners</em></div></div><p class="sub note" style="margin:8px 0 0">Bars show the change from the standard car. Lap and speed figures are estimates.</p></div><label class="ck"><input type="checkbox" id="suAuto"><span>Let the engineer set the car up at circuits I have not done myself</span></label><button id="suAll" class="wide" type="button">Use at every circuit</button></div></div><div class="sfoot"><span>Estimated lap<b id="suLap"></b></span><span>Top speed<b id="suTop"></b></span><button id="suDone" type="button">Done</button></div></div></div>
 
 <div id="cars" class="over" hidden><div class="panel" id="carsBody"></div></div>
+<div id="lbp" class="over" hidden><div class="panel" id="lbBody"></div></div>
 <div id="stats" class="over" hidden><div class="panel" id="statsBody"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -489,7 +507,7 @@ const fmt=t=>{if(!isFinite(t)||t<0)return '–';const m=Math.floor(t/60),s=t-m*6
 const S={f1:0,f1drv:0,track:0,bots:15,laps:3,skill:1,grid:0,assist:1,wear:1,comp:1,line:0,lad:0,ann:2,dfl:5,drg:5,sus:null,suA:0,carI:0,fail:1,rc:3,form:1,heat:1,rad:2,radq:0,ord:1,dmg:2,gfx:0,look:0,wx:3,ers:1,steer:0,tsens:1};
 try{Object.assign(S,JSON.parse(localStorage.getItem('slipstream-gp')||'{}'))}catch(e){}
 if(!S.rcv){if(S.rc===2)S.rc=3;S.rcv=1}
-const save=()=>{try{localStorage.setItem('slipstream-gp',JSON.stringify(S))}catch(e){}};
+let KEEP=null;const save=()=>{try{localStorage.setItem('slipstream-gp',JSON.stringify({...S,...KEEP}))}catch(e){}}; // KEEP: the player's own settings while a daily challenge uses others
 const hot=window.claude&&window.claude.hot;
 
 /* ---------- constants ---------- */
@@ -2283,7 +2301,7 @@ function locate(c,full){
  c.lat=dx*T.nx[bi]+dz*T.nz[bi];c.s=T.s[bi]+al;c.ty=T.py[bi]+T.sl[bi]*al;const ch=Math.cos(c.h),sh=Math.sin(c.h);
  c.grade=T.sl[bi]*(ch*T.tx[bi]+sh*T.tz[bi]);c.sid=0;const b=T.bk[bi]&&bSl(bi,c.lat);if(b){c.ty+=bY(bi,c.lat);c.grade+=b*(ch*T.nx[bi]+sh*T.nz[bi]);c.sid=b*(ch*T.nz[bi]-sh*T.nx[bi])}
 }
-let respN=0,respWhy={};function respawn(c,w){respN++;respWhy[w]=(respWhy[w]||0)+1;
+let respN=0,respWhy={};function respawn(c,w){respN++;respWhy[w]=(respWhy[w]||0)+1;c.lapBad=1;
  locate(c,true);const i=c.idx,l=c.isPlayer?clamp(c.lat,-3,3):T.ro[i];
  c.x=T.px[i]+T.nx[i]*l;c.z=T.pz[i]+T.nz[i]*l;c.h=Math.atan2(T.tz[i],T.tx[i]);c.vx=c.vz=c.r=c.steer=0;c.ai.stuck=0;c.ai.rev=0;c.pit=null;c.pitReq=false;locate(c,false);c.prevS=c.s;if(c.qOn&&!c.qInv){c.qInv=true;if(c.isPlayer)flash('Lap deleted',1.6)}
 }
@@ -2703,7 +2721,7 @@ const P_IN=()=>PIT.in0;
 /* ---------- input ---------- */
 const keys={};
 const tKeys={L:0,R:0,G:0,B:0};
-addEventListener('keydown',e=>{
+addEventListener('keydown',e=>{if(e.target&&e.target.matches&&e.target.matches('input[type=text]'))return;
  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&mode!=='menu')e.preventDefault();
  keys[e.code]=true;
  if(e.repeat)return;
@@ -3546,8 +3564,9 @@ function step(dt){
   const li=Math.floor(c.dist/T.L);
   if(mode==='quali'||mode==='qend'){if(c.qOn&&c.surf>=4&&!c.qInv){c.qInv=true;if(c.isPlayer)flash('Track limits · lap deleted',1.8)}
    if(li>c.lapIdx){c.lapIdx=li;qCross(c)}continue}
+  if(c.isPlayer&&(c.surf>=4||c.pit))c.lapBad=1;
   if(li>c.lapIdx){if(li>=1&&li!==c.noLap&&mode!=='menu'&&mode!=='form'&&!c.finished){const lt=raceTime-c.lapStart;c.best=Math.min(c.best,lt);c.lastLap=lt;if(c.isPlayer||SR&&SR.w)stLap(c,lt);if(c.isPlayer)flash(li<S.laps?(lt<=c.best?'Best lap '+fmt(lt):'Lap '+fmt(lt)):'',1.6)}
-   c.lapStart=raceTime;c.lapIdx=li;
+   if(c.isPlayer&&li>=1&&li!==c.noLap&&mode==='race'&&!c.finished)lbLap(c,raceTime-c.lapStart);c.lapBad=0;c.lapStart=raceTime;c.lapIdx=li;
    if(mode!=='menu'&&li>=S.laps&&!c.finished){c.finished=true;c.finishTime=raceTime;if(RC.own.has(c))flagDue(c);c.place=++finishCount;if(c.isPlayer){radFin();playerFinished()}else if(isMine(c))radFin()}}
  }
  collide();
@@ -3557,7 +3576,7 @@ function step(dt){
  if(mode==='quali')qTick(dt);
  else if((mode==='race'||mode==='done')&&S.rc)rcTick(dt);
  if(mode==='form')formTick(dt);if(RED)redTick(dt);if(mode==='race'||mode==='form'||mode==='count')radTick(dt);else if(mode==='done'&&(!W||W.my)){RAD.t+=dt;radPump()}
- if(SR)stTick(dt);if(W)watchTick(dt);rpTick();
+ if(SR)stTick(dt);if(W)watchTick(dt);rpTick();if(DR&&!DR.done)dayFin();
 }
 function standings(){const k=c=>c.finished?0:c.out?2:1;return cars.concat(outs).sort((a,b)=>k(a)-k(b)||(a.finished?a.finishTime+(a.pen||0)-b.finishTime-(b.pen||0):b.dist-a.dist))}
 /* ---------- the player's own statistics ---------- */
@@ -3565,7 +3584,7 @@ const SKEY='slipstream-stats',ST0=()=>({v:1,n:0,fin:0,win:0,pod:0,pts:0,dnf:0,po
 let ST=ST0(),SR=null;try{const o=JSON.parse(localStorage.getItem(SKEY)||'null');if(o){ST=Object.assign(ST,o);ST.la=Object.assign(ST0().la,o.la)}}catch(e){}
 const stSave=()=>{try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}};
 // SR collects one race (or qualifying session) and is added up when it ends
-function stBegin(q){stFlush();const my=!q&&W&&W.my,c=my||player;if(!c||!my&&(!c.isPlayer||W))return;SR={q,c,w:my?1:0,g:q?0:standings().indexOf(c)+1,n:cars.length,km:0,t:0,lead:0,full:0,brk:0,off:0,top:0,gl:0,gb:0,turn:[0,0],spin:0,sp:0,k:0,laps:[],ot:{},lost:0,dive:0,by:new Map(),wear:0,w0:0,wd:0,wet:0,fol:0,er:0,rv:new Map(),comp:c.comp};
+function stBegin(q){stFlush();LBR=null;if(DR&&DR.D.solo)return;const my=!q&&W&&W.my,c=my||player;if(!c||!my&&(!c.isPlayer||W))return;SR={q,c,w:my?1:0,g:q?0:standings().indexOf(c)+1,n:cars.length,km:0,t:0,lead:0,full:0,brk:0,off:0,top:0,gl:0,gb:0,turn:[0,0],spin:0,sp:0,k:0,laps:[],ot:{},lost:0,dive:0,by:new Map(),wear:0,w0:0,wd:0,wet:0,fol:0,er:0,rv:new Map(),comp:c.comp};
  if(!q&&!my&&qualiOn()&&Q&&Q.grid&&Q.grid[0]===c.drv)SR.pole=1}
 function stTick(dt){const R=SR,c=R.c;if(c!==player&&!R.w||c.finished||c.out||c.pit||mode==='menu')return;const v=Math.abs(c.vlong),k=v*3.6;
  R.km+=v*dt/1000;R.t+=dt;if(c.throttle>.95)R.full+=dt;if(c.brake>.1&&v>3)R.brk+=dt;if(c.tow>.15)R.fol+=dt;if(c.pe<0)R.er-=c.pe*dt/ERS.cap;if(c.surf)R.off+=dt;else{const a=Math.abs(c.ayf)/G,b=-c.axf/G;if(v>10&&a<9&&b<9){if(a>R.gl)R.gl=a;if(b>R.gb)R.gb=b}}
@@ -3905,7 +3924,7 @@ const EP={
  oHold:['Copy. {m} will hold position behind you.','{m} will not attack. Build a gap.'],oHoldN:['{m} wants to race. Watch your mirrors.','{m} did not agree to that. Be ready.'],oFree:['Copy. {m} is free to race.','You two can race. Keep it clean.'],
  oMe:['Team order: let {m} past. {m} is faster right now.','We need you to let {m} through. {m} has more pace.'],oThx:['Thank you. The team will remember that.','Good job. That helps the team.'],oBad:['We asked you to let {m} past. We will talk about it after the race.','That order was not a suggestion. We will talk later.'],oOff:['Forget that order. Carry on.']};
 const mateOf=c=>c&&c.drv&&c.drv.tname?cars.find(o=>o!==c&&!o.out&&o.drv&&o.drv.tname===c.drv.tname):null;
-const rme=()=>W?W.my||player:player,radOn=()=>{const c=rme();return W?!!W.my&&!c.out&&!c.finished:S.rad!==0&&!!c&&c.isPlayer&&!c.out&&!c.finished},engName=()=>CAR&&typeof staffOf==='function'&&staffOf(careerSave,'eng')?staffOf(careerSave,'eng').n:'Engineer';
+const rme=()=>W?W.my||player:player,radOn=()=>{const c=rme();return DR&&DR.D.solo?false:W?!!W.my&&!c.out&&!c.finished:S.rad!==0&&!!c&&c.isPlayer&&!c.out&&!c.finished},engName=()=>CAR&&typeof staffOf==='function'&&staffOf(careerSave,'eng')?staffOf(careerSave,'eng').n:'Engineer';
 const rl=(r,x)=>{if(W&&W.my){x={me:W.my.name,...x};if((RAD.rq||r[0]==='o')&&EP['w_'+r])r='w_'+r;if(RAD.rq||r[0]==='w')RAD.vb=1}return fill('{'+r+'}',x)};
 function radReset(){voStop();VO.hush=false;Object.assign(RAD,{t:0,q:[],cur:null,end:-9,open:0,vb:0,rq:0,ord:null,done:0,res:0,no:-99,lap:0,hot:0,brk:0,tk:0,log:[],pn:0,scs:0,dmg:0,wear:0,close:-99});for(const k of['cd','gh','pair','tm'])RAD[k].clear();$('radb').hidden=$('radm').hidden=true}
 // p: 1 for information, 2 for things that matter, 3 for right now. key and cool keep the same subject from coming up again too soon
@@ -3913,7 +3932,7 @@ function radTell(p,text,key,cool,ban){const b=RAD.vb||RAD.rq;RAD.vb=0;if(!radOn(
 function radioSay(k){if(k==='red')radTell(3,rl('rRed'),'',0,1)}
 function radioIntro(){radReset();setTimeout(()=>{if(mode==='form')radTell(2,rl('rHi')+' '+(heatOn()?rl('rGrid'):''))},0)}
 // the last words of the race, spoken over the results
-function radFin(){if(!S.rad||W&&!W.my)return;const c=rme(),p=standings().indexOf(c)+1,n=(SR&&SR.g||p)-p,x={p:String(p),n:plur(Math.max(0,n),'place')};radClose();RAD.q=[{p:3,s:rl(c.out?'rOut':p===1?'rWin':p<4?'rPod':n>2?'rUp':'rFin',x),x:RAD.t+9}]}
+function radFin(){if(!S.rad||W&&!W.my||DR&&DR.D.solo)return;const c=rme(),p=standings().indexOf(c)+1,n=(SR&&SR.g||p)-p,x={p:String(p),n:plur(Math.max(0,n),'place')};radClose();RAD.q=[{p:3,s:rl(c.out?'rOut':p===1?'rWin':p<4?'rPod':n>2?'rUp':'rFin',x),x:RAD.t+9}]}
 function radPause(p){if(W&&!W.my||!p)return;voStop();if(RAD.cur)RAD.cur.v=false;if(RAD.open>0)radClose()}
 const radVo=q=>S.rad===2&&voOk()&&(!W||!!W.my&&(q.p>1||q.b)&&(W.spd||1)<2&&(S.ann<2||q.b||!(VO.busy&&VO.who==='a')));
 function radPump(){const R=RAD,c=R.cur,t=R.t;if(c&&(c.v?t-c.t>c.d*2+8:t-c.t>c.d)){if(c.v)voStop();R.cur=null;R.end=t}
@@ -4509,6 +4528,7 @@ function qClass(){return Q.ent.slice().sort((a,b)=>(a.qb-b.qb)||(a.tb-b.tb))}
 function qCross(c){const r=c.drv;
  if(c.qOn){const lt=raceTime-c.qStart;
   if(!c.qInv&&lt>5){c.lastLap=lt;const imp=lt<r.qb;if(imp){r.qb=lt;r.pb=Math.min(r.pb,lt);if(c.sct)r.qs=c.sct.cur.map((t,k)=>[t,c.sct.best[k]])}c.best=Math.min(c.best,lt);
+   if(c.isPlayer&&imp)lbLap(c,lt,true);
    if(c.isPlayer){const p=qClass().indexOf(r)+1;flash((imp?'P'+p+' · ':'')+fmt(lt)+(imp?'':' · no improvement'),2)}}
   else if(c.isPlayer&&c.qInv)flash('Lap deleted',1.6)}
  c.qInv=false;
@@ -4571,25 +4591,25 @@ function qNext(){if(!Q)return;if(Q.n>=Q.ses)goGrid();else startSession(Q.n+1)}
 function qSkipAll(){if(!Q)return;while(Q.n<Q.ses){Q.n++;Q.over=false;Q.cut=Q.n<Q.ses?Q.ent.length-Q.e:Q.ent.length;for(const r of Q.ent)r.qb=Infinity;raceTime=0;qSimRest()}
  $('qres').hidden=true;goGrid()}
 let curTrack=-1;
-function toMenu(){radReset();PLAN=PR=PREP=WXK=null;$('prep').hidden=true;prDue(0);
+function toMenu(){const wasD=!!DR;dayOff();radReset();PLAN=PR=PREP=WXK=null;$('prep').hidden=true;prDue(0);
  stFlush(); awake(false);endWatch();
  $('career').hidden=true;if(CAR&&mode!=='menu')CAR=null;
  mode='menu';warp=false;Q=null;rcReset();$('qres').hidden=true;paused=false;$('menu').hidden=false;$('hud').hidden=true;$('results').hidden=true;$('pause').hidden=true;$('touch').hidden=true;
  if(S.track!==curTrack){curTrack=S.track;buildWorld()}
- wxMenu();spawnCars(Math.min(S.bots,14),true);camSnap=true;Snd.stop();
+ wxMenu();spawnCars(Math.min(S.bots,14),true);camSnap=true;Snd.stop();if(wasD)syncMenu();else if(S.mt==='daily')menuTab();lbPush();
 }
-function setPause(p){if(mode==='menu')return;if(W&&p!==paused)annPause(p);if(p!==paused)radPause(p);paused=p;$('pause').hidden=!p;if(p){$('pauseInfo').textContent=mode==='quali'?TRACKS[S.track].name+' · '+qName()+' · '+fmt(Math.max(0,QLEN-raceTime)).slice(0,-4)+' left':TRACKS[S.track].name+' · '+(W?cars.length+' cars':(cars.length-1)+' bots')+' · '+S.laps+(S.laps>1?' laps':' lap')+(W&&(S.wx||WX.kind)?' · '+$('wxA').textContent+' · '+$('wxB').textContent+(WX.kind?' · '+wxFore():''):'');$('pSetup').hidden=!!W;$('restart').textContent=mode==='quali'?'Restart qualifying':'Restart race';$('skipRace').hidden=!(W&&W.my&&mode!=='done');Snd.stop()}else if(!(W&&W.spd>9))Snd.start()}
+function setPause(p){if(mode==='menu')return;if(W&&p!==paused)annPause(p);if(p!==paused)radPause(p);paused=p;$('pause').hidden=!p;if(p){$('pauseInfo').textContent=mode==='quali'?TRACKS[S.track].name+' · '+qName()+' · '+fmt(Math.max(0,QLEN-raceTime)).slice(0,-4)+' left':TRACKS[S.track].name+' · '+(W?cars.length+' cars':(cars.length-1)+' bots')+' · '+S.laps+(S.laps>1?' laps':' lap')+(W&&(S.wx||WX.kind)?' · '+$('wxA').textContent+' · '+$('wxB').textContent+(WX.kind?' · '+wxFore():''):'');$('pSetup').hidden=!!W||!!DR;if(DR)$('pauseInfo').textContent=DR.D.name+' · '+(DR.prac?'practice':'attempt '+DR.k+' of '+DTRY+'. Leaving now uses it up.');$('restart').textContent=DR?(dayLeft(DR.D.n)?'Restart (uses an attempt)':'Restart as practice'):mode==='quali'?'Restart qualifying':'Restart race';$('skipRace').hidden=!(W&&W.my&&mode!=='done');Snd.stop()}else if(!(W&&W.spd>9))Snd.start()}
 let flashT=0;function flash(t,d){const m=$('msg');m.textContent=t;m.className=t.length>30?'xs':t.length>16?'sm':'';flashT=d}
 function playerFinished(){
  stEnd();
- flash(player.pen?'P'+player.place+' on the road · +'+player.pen+'s':player.place===1?'You win!':'P'+player.place,3);
- setTimeout(()=>{if(mode==='race'||mode==='done'){mode='done';showResults()}},2600);
+ flash(DR&&DR.D.solo?'Finished':player.pen?'P'+player.place+' on the road · +'+player.pen+'s':player.place===1?'You win!':'P'+player.place,3);
+ const c=player;setTimeout(()=>{if(player===c&&(mode==='race'||mode==='done')){mode='done';showResults()}},2600);
 }
 function showResults(){
  if(W&&W.my)wmStat();resultsShown=true;$('results').hidden=false;$('rvBtn').hidden=!rvReady();document.querySelector('#results th:last-child').textContent=CAR?'Team':'Style';$('again').textContent=CAR?'Continue career':W?'Watch again':qualiOn()?'New weekend':'Race again';$('touch').hidden=true;flash('',0);
  {const fp=standings().indexOf(player)+1;$('resTitle').textContent=W&&W.my?W.my.name+(W.my.out?' is out':wmPos()==='P1'?' wins!':' finishes '+wmPos()):W?standings()[0].name+' wins':player.out?'Retired':fp===1?'Victory':'Finished P'+fp+(player.pen?' (incl. +'+player.pen+'s)':'')}
  $('resSub').textContent=TRACKS[S.track].name+' · '+S.laps+(S.laps>1?' laps · ':' lap · ')+(cars.length+outs.length)+' starters. '+(W&&W.my?(W.my.out?W.my.out+'. ':'')+(standings()[0]===W.my?'':standings()[0].name+' wins the race.'):W?'Choose Watch again for a new race on this circuit.':(player.out?'Out of the race: '+player.out.toLowerCase()+'. ':'')+'Bots keep racing behind you, the table fills as they cross the line.');
- {const t=W&&!W.my?'':stRace();$('resMe').hidden=!t;$('resMe').textContent=t}renderResults();
+ {const t=W&&!W.my?'':stRace();$('resMe').hidden=!t;$('resMe').textContent=t}renderResults();DR?dayRes():lbRes();
 }
 function renderResults(){
  const st=standings(),lead=st[0],fbl=Math.min(...st.map(c=>c.best));
@@ -4991,10 +5011,148 @@ function aiSlip(c,dt){const A=c.ai,i=c.idx,sp=Math.abs(c.vlong);let s=A.sl;
  c.slR=.5;c.slF=.6;c.throttle=0;c.brake=.55;c.steer*=1-2*dt;if(sp<2.5||s.t>4.5){s.w=(s.w||0)+dt;c.brake=1;if(s.w>.5&&(s.t>9||!cars.some(o=>{if(o===c||o.out||o.pit)return false;const d=gapTo(c,o);return d>0&&d<Math.max(8,o.vlong*1.6)}))){free();A.sl=null;A.stuck=0}}}
 
 /* ---------- the garage: setting the car up ---------- */
+/* ---------- the online leaderboard ----------
+ Two boards: the daily challenge, and the best clean lap on every circuit. Results are kept on this device first and sent when there is somewhere to
+ send them. On claude.ai that is the database of the page, with one document for every player. On a site of your own it is a free Firestore database,
+ named in the file leaderboard.json beside this page. Without either, the boards show what is stored here. */
+const LKEY='slipstream-board',LBS={n:'',id:'',d:{},l:{},str:0,bstr:0,ld:-1};try{Object.assign(LBS,JSON.parse(localStorage.getItem(LKEY)||'{}'))}catch(e){}
+if(!/^[a-z0-9]{16}$/.test(LBS.id))LBS.id=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('');
+const lbSave=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LBS))}catch(e){}};
+const nameFix=s=>[...String(s).normalize('NFC').replace(/[\p{C}\p{Zl}\p{Zp}<>]/gu,'').replace(/\s+/g,' ').trim()].slice(0,16).join('').trim();
+const LB={st:'idle',kind:'',db:null,me:'',ro:false,docs:null,rows:new Map(),busy:false,again:false,bad:0};let LBR=null;
+const nthN=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const lbMin=b=>b[0]==='l'?PAR[+b.slice(1).split('-')[0]]*650:10000,lbOk=(b,v)=>Number.isInteger(v)&&v>=lbMin(b)&&v<1e9&&(b[0]==='l'||(D=>D.solo?v<1e7:v>=1e7&&v<(D.N+1)*1e7)(dayMake(+b.slice(1))));
+function lbInit(){if(LB.st!=='idle')return;LB.st='load';const set=s=>{LB.st=s;lbDraw()};
+ if(window.claude&&claude.use){LB.kind='art';setTimeout(()=>{if(LB.st==='load')set('slow')},10000);
+  claude.use('db').then(async db=>{if(!db)return set('none');let id=null,w=null;try{const u=await claude.use('user');if(u){id=await u.id();w=await u.can('data.write')}}catch(e){}
+   LB.db=db;LB.me=id||'g-'+LBS.id;LB.ro=w===false;
+   db.collection('lb').limit(1000).onSnapshot(s=>{LB.docs=s.docs.map(d=>[d.id,d.data()||{}]);LB.rows.clear();const c=s.metadata.fromCache;if(!c||s.docs.length)LB.st='on';lbDraw();if(!c)lbPush()},()=>set('err'))}).catch(()=>set('none'));return}
+ LB.kind='fs';if(!/^http/.test(location.protocol))return set('none');
+ fetch('leaderboard.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const p=j&&String(j.project||'').trim();if(!p||!/^[a-z0-9-]{4,40}$/.test(p))return set('none');LB.url='https://firestore.googleapis.com/v1/projects/'+p+'/databases/(default)/documents/boards/';LB.me=LBS.id;set('on');lbPush()}).catch(()=>set('none'))}
+/* reading */
+const lbMine=b=>{const q=b[0]==='d'?LBS.d[b.slice(1)]:LBS.l[b.slice(1)];return q&&q.v?{id:'me',n:LBS.n||'You',v:q.v,x:b[0]==='d'?MDC[q.m]:q.x,me:true,s:q.s}:null};
+const lbReq=(p,o)=>fetch(LB.url+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const lbCount=(b,w)=>lbReq(b+':runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'runs'}],...(w?{where:{fieldFilter:{field:{fieldPath:'v'},op:'LESS_THAN',value:{integerValue:String(w)}}}}:{})},aggregations:[{alias:'n',count:{}}]}}).then(j=>+j[0].result.aggregateFields.n.integerValue);
+async function lbFetch(b,c){c.ld=true;try{const j=await lbReq(b+':runQuery',{structuredQuery:{from:[{collectionId:'runs'}],orderBy:[{field:{fieldPath:'v'},direction:'ASCENDING'}],limit:50}});
+  c.rows=j.filter(x=>x.document).map(x=>{const f=x.document.fields||{},g=k=>f[k]?f[k].stringValue||'':'';return{id:x.document.name.split('/').pop(),n:g('n'),v:f.v?+f.v.integerValue:0,x:g('x')}});c.tot=c.rows.length;
+  if(c.tot>=50){c.tot=await lbCount(b);const m=lbMine(b);if(m&&!c.rows.some(r=>r.id===LB.me))c.rank=1+await lbCount(b,m.v)}c.err=false}catch(e){c.err=true}c.ld=false;c.t=Date.now();lbDraw()}
+// what there is to show for a board: rows best first, how many in all, and the player's own place
+function lbRows(b){let c=LB.rows.get(b);
+ if(LB.kind==='art'&&LB.docs){if(!c){const day=b[0]==='d',k=b.slice(1),L=[];for(const[id,o]of LB.docs){const q=((day?o.d:o.l)||{})[k];if(Array.isArray(q))L.push({id,n:o.n,v:q[0],x:q[1]})}LB.rows.set(b,c={rows:L,tot:0})}}
+ else if(LB.kind==='fs'&&LB.st==='on'){if(!c)LB.rows.set(b,c={rows:[],t:0});if(!c.ld&&Date.now()-c.t>45000)lbFetch(b,c)}
+ const m=lbMine(b),R=(c?c.rows:[]).filter(r=>lbOk(b,r.v)).map(r=>({id:r.id,n:nameFix(r.n||'')||'Someone',v:r.v,x:String(r.x||'').slice(0,30),me:r.id===LB.me})),i=R.findIndex(r=>r.me);
+ if(m){if(i<0){if(!(c&&c.rank))R.push(m)}else if(m.v<R[i].v)R[i]={...R[i],...m}}
+ R.sort((p,q)=>p.v-q.v);R.forEach((r,k)=>r.p=k&&R[k-1].v===r.v?R[k-1].p:k+1);const me=R.find(r=>r.me)||(m&&c&&c.rank?{...m,p:c.rank}:null);
+ return{R,tot:c&&c.tot>=50?Math.max(R.length,c.tot):R.length,me,ld:LB.st==='load'||!!(c&&c.ld&&!c.t),err:LB.st==='err'||!!(c&&c.err)}}
+function lbHtml(b,n){const{R,tot,me,ld,err}=lbRows(b),day=b[0]==='d',D=day?dayMake(+b.slice(1)):null,row=r=>`<li class="${r.me?'me':''}"><b>${r.p}</b><span>${esc(r.n)}${r.me&&r.n!=='You'?' <small>you</small>':''}</span>${day?(MDC.indexOf(r.x)>0?`<i class="mdl ${r.x}" title="${MDL[MDC.indexOf(r.x)]}"></i>`:'<i></i>'):`<small>${esc(r.x)}</small>`}<em>${day?dayVal(D,r.v):fmt(r.v/1000)}</em></li>`;
+ const top=R.slice(0,n),L=top.map(row);if(me&&!top.some(r=>r.me))L.push('<li class="gap">…</li>',row(me));
+ const on=LB.st==='on',say=LB.st==='none'?(LB.kind==='art'?'The online leaderboard needs you to be signed in. Until then your results stay on this device.':'This copy of the game is not connected to an online leaderboard, so results stay on this device.'):err?'The leaderboard cannot be reached right now. Your results are kept and sent later.':LB.st==='slow'?'The leaderboard is taking long to answer. Your results are kept meanwhile.':ld?'Loading the leaderboard…':on&&LB.ro?'You can read this leaderboard, but only people the owner has invited as editors can post to it.':LB.bad?'Your result was not accepted by the leaderboard.':'';
+ return(L.length?`<ol class="lbl">${L.join('')}</ol>`:on&&!ld&&!err?`<p class="lbe">${day?(+b.slice(1)===dayNow()?'Nobody has finished today’s challenge yet. Be the first.':'Nobody finished this one.'):'No lap here yet. Set a clean lap in any race or qualifying session.'}</p>`:'')+(on&&tot>1?`<p class="lbs">${tot} players${me?', you are '+nthN(me.p):''}.</p>`:'')+(say?`<p class="lbs">${say}</p>`:'')}
+// everything on screen that shows a board or the name, kept up to date in place; a name being typed is left alone
+function lbDraw(){for(const e of document.querySelectorAll('[data-bd]')){if(!e.closest('[hidden]')){const h=lbHtml(e.dataset.bd,+e.dataset.n);if(e.lbH!==h){e.lbH=h;e.innerHTML=h}}}
+ for(const e of document.querySelectorAll('[data-lbn]')){if(e.contains(document.activeElement)&&document.activeElement.matches('input'))continue;const h=LB.st==='none'||LB.ro?'':LBS.n&&!LB.ed?`<p class="lbs">You post as <b>${esc(LBS.n)}</b>. <button type="button" class="mini" data-lbe>Change name</button></p>`:`<form class="lbf"><label>Your name on the leaderboard<input type="text" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" value="${esc(LBS.n)}"></label><button type="submit">Save</button><small>Everyone who opens the leaderboard can see it, so a nickname is best. Results are sent once there is a name.</small></form>`;if(e.lbH!==h){e.lbH=h;e.innerHTML=h}}}
+document.addEventListener('submit',e=>{const f=e.target.closest('.lbf');if(!f)return;e.preventDefault();const i=f.querySelector('input'),n=nameFix(i.value);if(n.length<2){i.focus();return}i.blur();const ch=n!==LBS.n;LBS.n=n;LB.ed=false;if(ch){const d=dayNow();for(const k in LBS.d)if(+k>=d-1&&LBS.d[k].v)LBS.d[k].s=0;for(const k in LBS.l)LBS.l[k].s=0}lbSave();LB.rows.forEach(c=>{c.t=0});lbDraw();lbGo()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lbe]');if(!b)return;const p=b.closest('[data-lbn]');LB.ed=true;lbDraw();const i=p.querySelector('input');if(i){i.focus();i.select()}});
+/* sending */
+const lbWait=()=>[...Object.entries(LBS.d).filter(([k,q])=>q.v&&!q.s&&+k>=dayNow()-1).map(([k,q])=>['d'+k,q]),...Object.entries(LBS.l).filter(([,q])=>!q.s).map(([k,q])=>['l'+k,q])];
+function lbGo(){if(LB.st==='idle'){if(LBS.n||DR||S.mt==='daily')lbInit()}else lbPush()}
+async function lbPush(n=0){if(LB.st!=='on'||!LBS.n||LB.ro)return;if(LB.busy){LB.again=true;return}const P=lbWait();if(!P.length)return;LB.busy=true;LB.again=false;let retry=false;const sent=P.map(([b,q])=>[b,q,q.v,b[0]==='d'?MDC[q.m]:q.x]),name=LBS.n;
+ try{if(LB.kind==='art'){const ref=LB.db.doc('lb/'+LB.me),s=await ref.get();if(!s.exists&&s.metadata&&s.metadata.fromCache)throw{code:'unavailable'};
+   const o=s.exists?JSON.parse(JSON.stringify(s.data())):{},d=o.d&&typeof o.d==='object'?o.d:{},l=o.l&&typeof o.l==='object'?o.l:{};for(const[b,,v,x]of sent){const m=b[0]==='d'?d:l,k=b.slice(1);if(!Array.isArray(m[k])||!(m[k][0]<=v))m[k]=[v,x]}for(const k in d)if(+k<dayNow()-30)delete d[k];
+   await ref.set({n:name,d,l});for(const[,q,v]of sent)if(q.v===v)q.s=1;LB.bad=0}
+  else for(const[b,q,v,x]of sent){const r=await fetch(LB.url+b+'/runs/'+LB.me,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{n:{stringValue:name},v:{integerValue:String(v)},x:{stringValue:x||''}}})});if(r.ok){if(q.v===v)q.s=1;LB.bad=0;LB.rows.delete(b)}else if(r.status===403||r.status===400){q.s=2;if(b[0]==='d')LB.bad=1}else retry=true}}
+ catch(e){const k=e&&e.code;if(k==='invalid_argument')LB.ro=true;else if(k==='quota_exceeded')LB.bad=1;else retry=k!=='revoked'}
+ LB.busy=false;if(name!==LBS.n)LB.again=true;lbSave();lbDraw();if(LB.again)lbPush();else if(retry&&n<4)setTimeout(lbPush,2500*2**n+Math.random()*1500,n+1)}
+addEventListener('online',()=>lbPush());
+// a lap by the player. Laps in a career do not count here, because the cars there are upgraded, and nor do challenges that change the car
+function lbLap(c,lt,ok){const v=Math.round(lt*1000),clean=ok||!c.lapBad;if(DR){if(DR.D.k==='lap'){if(clean&&(!DR.best||v<DR.best))DR.best=v;flash(clean?fmt(lt)+(dayMedal(DR.D,v)?' · '+MDL[dayMedal(DR.D,v)]:''):'Off the track · lap does not count',2)}if(DR.D.tw.some(x=>DTW[x][2]==='c'))return}
+ if(!clean||CAR||W)return;const k=S.track+'-'+(S.f1?1:0),q=LBS.l[k];if(!lbOk('l'+k,v)||q&&q.v<=v)return;LBS.l[k]={v,x:c.drv&&c.drv.tname&&c.drv.tname!=='Yours'?c.drv.tname:TEAMS[clamp(S.carI|0,0,9)][0],s:0};LBR=k;lbSave()}
+// after an ordinary race with a new best lap
+function lbRes(){const e=$('resDay');$('results').classList.remove('solo');e.hidden=!LBR;if(!LBR){e.innerHTML='';return}const k=LBR;LBR=null;lbGo();e.innerHTML=`<div class="cbox"><div class="lbh"><h3>Best laps here</h3></div><div data-bd="l${k}" data-n="5"></div><div data-lbn></div></div>`;if(LB.st==='idle')lbInit();lbDraw()}
+/* the page with all the boards */
+let lbFrom='menu',lbV='d',lbDay=0,lbT=0,lbF=0;
+function lbOpen(from,v,t){lbFrom=from;lbV=v||'d';lbDay=dayNow();lbT=t??S.track;lbF=S.f1?1:0;$(from).hidden=true;$('lbp').hidden=false;lbInit();lbPage()}
+function lbPage(){const b=$('lbBody'),n=dayNow(),D=dayMake(lbDay),day=lbV==='d',sg=(id,A,v)=>`<div class="seg" id="${id}">${A.map(([x,t])=>`<button type="button" data-v="${x}" aria-pressed="${x===v}">${t}</button>`).join('')}</div>`;
+ b.classList.add('mm');b.innerHTML=`<header class="ph"><h2>Leaderboards</h2></header><div class="mtabs" role="tablist" aria-label="Leaderboards">${[['d','Daily challenge'],['l','Best laps']].map(([v,t])=>`<button type="button" role="tab" data-lv="${v}" aria-selected="${v===lbV}">${t}</button>`).join('')}</div><div class="pscr">
+ ${day?`<div class="lbd"><button type="button" class="mini" id="lbP" aria-label="The day before" ${lbDay<=n-13?'disabled':''}>‹</button><div><b>${lbDay===n?'Today':lbDay===n-1?'Yesterday':dayDate(lbDay)}</b><span>${esc(D.name)}</span></div><button type="button" class="mini" id="lbN" aria-label="The day after" ${lbDay>=n?'disabled':''}>›</button></div>`:`<div class="mg"><div class="field"><label for="lbTr">Circuit</label><select id="lbTr" class="sel">${$('trackSel').innerHTML}</select></div><div class="field"><div class="lab">Cars</div>${sg('lbFs',[[0,'Fictional field'],[1,'F1 2026']],lbF)}</div></div>`}
+ <div data-bd="${day?'d'+lbDay:'l'+lbT+'-'+lbF}" data-n="50"></div><div data-lbn></div></div><div class="mfoot"><button type="button" class="p" id="lbBk">Back</button></div>`;
+ for(const x of b.querySelectorAll('[data-lv]'))x.onclick=()=>{lbV=x.dataset.lv;lbPage()};$('lbBk').onclick=()=>{$('lbp').hidden=true;$(lbFrom).hidden=false;if(lbFrom==='menu')menuTab()};
+ if(day){$('lbP').onclick=()=>{lbDay--;lbPage()};$('lbN').onclick=()=>{lbDay++;lbPage()}}else{$('lbTr').value=lbT;$('lbTr').onchange=e=>{lbT=+e.target.value;lbPage()};$('lbFs').onclick=e=>{const q=e.target.closest('button');if(q){lbF=+q.dataset.v;lbPage()}}}
+ lbDraw()}
+/* ---------- the daily challenge ----------
+ One race a day, made from the date alone, so everybody in the world gets the same one: circuit, car, grid, rivals, weather and a twist or two. Three
+ attempts count. The day changes at midnight UTC. While a challenge runs its settings stand in for the player's own, which wait in KEEP.
+ A result is one whole number, lower is better: a lap or race time in milliseconds, or for a race the position times 1e7 plus the race time. */
+const PAR=[28,27.8,67.1,76.6,83.5,93.2,90.7,91.7,92.9,86,72.5,73.7,66.9,91.6,103.9,78.6,72.6,92.1,105.1,93.2,101.6,77.1,71.5,91.9,85.3,88.2,185.3,82.4,43.7,44.2,319.9,93.3,67.9,92.7,98.9,79.5,64.1,78.2,80.5,82.5]; // the best lap of a hard bot on every circuit, in seconds
+const DAYMS=864e5,DTRY=3,dayNow=()=>Math.floor(Date.now()/DAYMS);
+const DKS=['climb','lap','sprint','duel','time','hold'],DSK=['f1','f1drv','track','bots','laps','skill','grid','wear','comp','carI','fail','rc','form','heat','dmg','wx','ers'];
+const DTW={worn:['Worn tyres','you start on tyres that are half gone','t',1.04],wear:['High tyre wear','tyres wear 2.5 times as fast','t',1.045],noers:['No battery','no electric power and no overtake mode','e',1.006],pen:['Penalty','5 seconds are added to your time at the flag','p',1],
+ weak:['Down on power','your engine has 6% less power','c',1.008],pow:['Extra power','your engine has 8% more power','c',.993],slip:['Less grip','your car has 5% less grip','c',1.012],grip:['More grip','your car has 5% more grip','c',.99]};
+let DR=null;
+// the k things in an order that is different every round, and never the same one twice running
+function dayPick(n,k,seed){const o=c=>{const r=rng(seed+c*7919),a=[...Array(k).keys()];for(let i=k-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},c=Math.floor(n/k),a=o(c);if(a[0]===o(c-1)[k-1])[a[0],a[1]]=[a[1],a[0]];return a[n%k]}
+const DCACHE=new Map();
+function dayMake(n){if(DCACHE.has(n))return DCACHE.get(n);
+ const r=rng(n*7919+104729),pk=a=>a[Math.floor(r()*a.length)],k=DKS[dayPick(n,DKS.length,11)],t=dayPick(n,PAR.length,29),solo=k==='lap'||k==='time',race=!solo,par=PAR[t],f1=k==='duel'?0:+(r()<.5);
+ const laps=k==='lap'?(par<110?3:par<200?2:1):clamp(Math.round({climb:270,sprint:210,hold:200,duel:180,time:200}[k]*(.85+.3*r())/par),1,9),N=solo?1:k==='duel'?2:k==='climb'?14+Math.floor(r()*9):k==='hold'?10+Math.floor(r()*7):12+Math.floor(r()*9);
+ const p0=solo?1:k==='climb'||k==='duel'?N:k==='hold'?1:Math.ceil(N/2),sk=k==='climb'?pk([0,1,1,2]):k==='duel'?pk([1,2]):k==='hold'?pk([1,1,2]):pk([1,1,2]),q=r(),wx=race?(q<.6?0:q<.85?1:2):q<.82?0:2,tw=[];
+ for(let i=r()<.22?0:r()<.62?1:2;i>0;i--){const a=Object.keys(DTW).filter(x=>!tw.some(y=>DTW[y][2]===DTW[x][2])&&!(wx&&DTW[x][2]==='t')&&!(x==='wear'&&(k==='lap'||laps<2))&&!(x==='pen'&&!race)&&!(k==='hold'&&(x==='pow'||x==='grip'||sk===2&&(DTW[x][2]==='c'||x==='pen'))));tw.push(pk(a))}
+ const nm=TRACKS[t].name.split(' · '),pl=t<26?nm[nm.length-1]:nm[0],D={n,k,t,solo,f1,drv:Math.floor(r()*22),car:Math.floor(r()*10),laps,N,p0,sk,wx,comp:wx===2?0:pk([0,1,1,2]),tw,
+  name:pk({climb:['From the back','Charge','Fight through the field'],lap:['Perfect lap','Flying lap'],sprint:['Sprint','Dash to the flag'],duel:['Duel','One on one'],time:['Against the clock','Time trial'],hold:['Hold them off','Defend the lead']}[k])+' at '+pl};
+ // medals
+ if(solo){const m=par*(f1?.99:1)*(wx?1.12:1)*[.99,1,1.02][D.comp]*tw.reduce((a,x)=>a*DTW[x][3],1);D.md=[1.03,1.09,1.18].map(x=>Math.round((k==='lap'?m*x:m*x*laps*1.02+5)*10)*100)}
+ else if(k==='duel')D.md=[0,2,8];
+ else{const f=[[.1,.3,.55],[.18,.42,.68],[.3,.55,.8]][sk],b=k==='hold'?[1,3,Math.min(6,N-3)]:f.map(x=>Math.round(p0*x)),g=Math.max(1,b[0]),s=Math.max(g+1,b[1]);D.md=[g,s,Math.max(s+1,b[2])]}
+ if(DCACHE.size>40)DCACHE.clear();DCACHE.set(n,D);return D}
+const MDL=['No medal','Bronze','Silver','Gold'],MDC=['','b','s','g'];
+const dayRec=n=>LBS.d[n]||(LBS.d[n]={a:0,v:0,m:0,s:0}),dayLeft=n=>Math.max(0,DTRY-((LBS.d[n]||{}).a||0));
+const dayVal=(D,v)=>D.solo?fmt(v/1000):'P'+Math.floor(v/1e7)+' · '+fmt(v%1e7/1000);
+const dayDate=n=>new Date(n*DAYMS).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',timeZone:'UTC'});
+const dayMedTxt=(D,i)=>D.solo?fmt(D.md[i]/1000).slice(0,-2):D.k==='duel'?['Win','Within 2\u00a0s','Within 8\u00a0s'][i]:D.md[i]===1?'Win':'P'+D.md[i]+' or better';
+const dayGoal=D=>({climb:`Start last of ${D.N} and finish as high as you can.`,sprint:`Start P${D.p0} of ${D.N} and finish as high as you can.`,hold:`Start from pole with ${D.N-1} cars behind you, and stay there.`,duel:'One rival, who starts ahead of you. Be first at the flag.',
+ lap:`Alone on the circuit. Your best clean lap of ${D.laps===1?'the one you get':D.laps} counts.`,time:`Alone on the circuit, from a standing start. Your time for ${lapsN(D.laps)} counts.`})[D.k]+(D.solo?(D.k==='lap'?' All four wheels off the track, and the lap is gone.':''):' On the leaderboard, the faster race wins when positions are equal.');
+function dayMedal(D,v,gap){if(!v)return 0;if(D.solo){const i=D.md.findIndex(x=>v<=x);return i<0?0:3-i}const p=Math.floor(v/1e7);if(D.k==='duel')return p===1?3:gap<=2?2:gap<=8?1:0;const i=D.md.findIndex(x=>p<=x);return i<0?0:3-i}
+const dayCar=D=>D.f1?F1T[F1D[D.drv].ti].name+', as '+F1D[D.drv].name:TEAMS[D.car][0];
+function dayCd(){const m=Math.max(1,Math.ceil((DAYMS-Date.now()%DAYMS)/6e4)),h=Math.floor(m/60);return 'Next in '+(h?h+' h ':'')+m%60+' min'}
+const mdTag=m=>m?`<i class="mdl ${MDC[m]}">${MDL[m]}</i>`:'';
+// the tab in the main menu
+function dayDraw(){const n=dayNow(),D=dayMake(n),q=LBS.d[n],l=dayLeft(n),e=$('mD'),f=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;e.dataset.n=n;
+ const st=LBS.ld>=n-1?LBS.str:0;
+ e.innerHTML=`<article class="cbox dcd"><div class="dh"><span>${dayDate(n)}</span><span id="dayCd">${dayCd()}</span></div><h3>${esc(D.name)}</h3><p>${dayGoal(D)}</p>
+ ${D.tw.map(x=>`<p class="dtw"><b>${DTW[x][0]}:</b> ${DTW[x][1]}.</p>`).join('')}
+ <dl class="dfx">${f('Circuit',esc(TRACKS[D.t].name))}${f('Laps',D.laps)}${f('Car',esc(dayCar(D)))}${f('Weather',WXL[D.wx])}${f('Rivals',D.solo?'None':(D.N-1)+' × '+['easy','medium','hard'][D.sk])}${f('Tyres',D.wx===2?'For rain':COMP[D.comp].name)}</dl>
+ <div class="dmd">${[3,2,1].map(m=>`<div>${mdTag(m)}<b>${dayMedTxt(D,3-m)}</b></div>`).join('')}</div>
+ <p class="dyou">${q&&q.v?`Your best: <b>${dayVal(D,q.v)}</b> ${mdTag(q.m)}`:q&&q.a?'No result yet.':'Same car and setup for everyone. Three attempts count.'}${st>1?` <span>${st} days in a row</span>`:''}</p></article>
+ <article class="cbox"><div class="lbh"><h3>Leaderboard</h3><button type="button" class="mini" id="dayAll">All boards</button></div><div data-bd="d${n}" data-n="10"></div><div data-lbn></div></article>`;
+ $('dayAll').onclick=()=>lbOpen('menu');lbDraw();mSum();if(THREEok)goLabel()}
+const dayGoTxt=()=>{const l=dayLeft(dayNow());return l===DTRY?'Start the challenge':l?'Start attempt '+(DTRY-l+1):'Practise'};
+const daySum=()=>{const n=dayNow(),l=dayLeft(n);return`<b>${esc(dayMake(n).name)}</b><span>${l?l+' of '+DTRY+' attempts left':'All attempts used. Practice does not count.'}</span>`};
+setInterval(()=>{if(mode!=='menu'||S.mt!=='daily'||$('menu').hidden)return;const e=$('dayCd');if(+$('mD').dataset.n!==dayNow())dayDraw();else if(e)e.textContent=dayCd()},15000);
+// the player's own settings step aside, and come back afterwards
+function dayOff(){if(DR){dayFin(true);DR=null}if(KEEP){Object.assign(S,KEEP);KEEP=null}}
+function dayStart(){if(!THREEok)return;if(DR)dayFin(true);const n=dayNow(),D=dayMake(n),q=dayRec(n),prac=q.a>=DTRY;if(!prac)q.a++;for(const k in LBS.d)if(+k<n-60)delete LBS.d[k];lbSave();
+ rvDrop();endWatch();CAR=null;PLAN=PR=PREP=WXK=null;Q=null;if(!KEEP){KEEP={};for(const k of DSK)KEEP[k]=S[k]}
+ Object.assign(S,{f1:D.f1,f1drv:D.drv,track:D.t,bots:Math.max(0,D.N-1),laps:D.laps,skill:D.sk,grid:0,wear:D.tw.includes('wear')?2:1,comp:D.comp,carI:D.car,fail:0,rc:1,form:0,heat:0,dmg:2,wx:D.wx,ers:D.tw.includes('noers')?0:1});
+ DR={D,k:q.a,prac,best:0,done:false};
+ if(world==null||T==null||S.track!==curTrack){curTrack=S.track;buildWorld()}
+ const R=Math.random;Math.random=rng(n*31337+7);
+ try{roster=makeRoster(D.N-1);const b=roster.slice(1);for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}b.length=D.N-1;b.splice(D.p0-1,0,roster[0]);startRace(b)}finally{Math.random=R}
+ launchInit();const c=player,w=x=>D.tw.includes(x);if(w('worn')&&c.comp<3){c.wear=.45;c.grip=gripOf(c)}if(w('weak'))c.pw=(c.pw||1)*.94;if(w('pow'))c.pw=(c.pw||1)*1.08;if(w('slip'))c.gm=(c.gm||1)*.95;if(w('grip'))c.gm=(c.gm||1)*1.05;if(w('pen'))c.pen=5;
+ flash((prac?'Practice':'Attempt '+q.a+' of '+DTRY)+' · Gold: '+dayMedTxt(D,0),2.6)}
+// the result, once nothing can change it any more: with a penalty on your time, cars that finish behind you may still get ahead
+function dayFin(force){const c=player;if(!DR||DR.done||!c||!c.isPlayer||!c.finished&&!c.out)return;if(!force&&!c.out&&c.pen&&raceTime-c.finishTime<c.pen+.05&&cars.some(o=>!o.finished&&!o.out))return;
+ const D=DR.D,q=dayRec(D.n),t=Math.round((c.finishTime+(c.pen||0))*1000),st=standings(),v=c.out?0:D.k==='lap'?DR.best:D.solo?t:(st.indexOf(c)+1)*1e7+t,gap=v&&st[0]!==c&&st[0].finished?t/1000-st[0].finishTime-(st[0].pen||0):0;
+ DR.done=true;DR.v=v;DR.m=dayMedal(D,v,gap);DR.nb=false;
+ if(!DR.prac&&v){if(!q.v||v<q.v){DR.nb=!!q.v;q.v=v;q.m=DR.m;q.s=0}if(LBS.ld!==D.n){LBS.str=LBS.ld===D.n-1?LBS.str+1:1;LBS.ld=D.n;LBS.bstr=Math.max(LBS.bstr,LBS.str)}}
+ lbSave();lbGo();if(resultsShown)dayRes()}
+const dayAgain=()=>{const l=DR.D.n===dayNow()?dayLeft(DR.D.n):DTRY;return l?'Try again ('+l+' left)':'Practise again'};
+function dayRes(){const D=DR.D,q=dayRec(D.n),e=$('resDay'),c=player;$('results').classList.toggle('solo',D.solo);e.hidden=false;$('resMe').hidden=true;
+ $('resTitle').textContent=!DR.done?'Finished':!DR.v?(c.out?'Retired':'No clean lap'):D.solo?fmt(DR.v/1000):'P'+Math.floor(DR.v/1e7);$('resSub').textContent=D.name+' · '+(DR.prac?'practice':'attempt '+DR.k+' of '+DTRY);$('again').textContent=dayAgain();
+ e.innerHTML=`<div class="drs">${!DR.done?'<p>Your penalty is being added. Cars that finish in the next few seconds can still get ahead of you.</p>':`<p>${DR.m?mdTag(DR.m):`<i class="mdl">${DR.v?'No medal':'No result'}</i>`} ${DR.prac?'Practice does not count, so the board stays as it is.':!DR.v?(c.out?'You have to reach the flag for a result.':'Every lap had all four wheels off the track at some point.'):DR.nb?'Your best today.':q.v<DR.v?'Your best today is still '+dayVal(D,q.v)+'.':''} ${DR.m<3&&DR.v?`Next is ${MDL[DR.m+1].toLowerCase()}: ${dayMedTxt(D,2-DR.m).replace(/^W/,'w')}.`:''}${DR.v&&D.k!=='lap'&&c.pen?` Your time includes ${c.pen} s of penalties.`:''}</p>`}</div><div class="cbox"><div class="lbh"><h3>Leaderboard</h3></div><div data-bd="d${D.n}" data-n="5"></div><div data-lbn></div></div>`;lbDraw()}
 const suKey=()=>'t'+S.track;let suTab=0,suFrom='menu',engC=null;
 function suInit(){if(!S.sus){S.sus={};if(S.dfl!==5||S.drg!==5)S.sus.def={fw:clamp(Math.round((S.dfl-5)*1),-5,5),rw:clamp(Math.round((S.dfl-5)*.6+(S.drg-5)*.4),-5,5)}}}
 // the setup for this circuit: the player's own, or else the engineer's when asked for, or else the one for every circuit
-function curSu(){return S.sus[suKey()]||(S.suA&&T?engineer(T,WX.avgL>.15):null)||S.sus.def||{}}
+function curSu(){if(DR)return{};return S.sus[suKey()]||(S.suA&&T?engineer(T,WX.avgL>.15):null)||S.sus.def||{}}
 const suName=()=>{const s=curSu(),z=SUK.every(([k])=>!suN(s,k));return z?'Standard setup':!S.sus[suKey()]&&S.suA?'Engineer’s setup':'Your setup'};
 function setupInfo(){if(!T){$('setupInfo').textContent='';return}const X=setupFx(curSu()),a=lapSim(X,T),b=lapSim(SX0,T),d=a.t-b.t;$('setupInfo').textContent=suName()+' · about '+Math.round(a.top)+' km/h at the end of the straight'+(Math.abs(d)>=.02?' · '+(d<0?'−':'+')+Math.abs(d).toFixed(2)+' s a lap':'')}
 const SUP=[['Standard',()=>({})],['Engineer’s pick',()=>engineer(T,WX.avgL>.15)],['Top speed',()=>({fw:-4,rw:-4,fd:4,rh:-2,rt:-1,fp:1,rp:1})],['High downforce',()=>({fw:4,rw:5,fd:-1,fs:1,rs:1,rh:1,fc:1})],['Rain',()=>engineer(T,1)],['Easy on tyres',()=>({fw:1,rw:1,don:-2,fc:-3,rc:-2,ft:-3,rt:-1,bp:-2,bb:-1,fp:2,rp:2})],['Safe and steady',()=>({rw:2,fs:1,fa:2,ra:-2,rt:3,don:-2,dof:3,bb:2})]];
@@ -5024,17 +5182,17 @@ function garageInit(){suInit();
  $('suDone').addEventListener('click',closeSetup);
  $('suBtn').addEventListener('click',()=>{if(THREEok)openSetup('menu')});$('pSetup').addEventListener('click',()=>openSetup('pause'));$('qSetup').addEventListener('click',()=>openSetup('qres'));
  // while these pages are open the keys belong to them, not to the car
- addEventListener('keydown',e=>{const g=!$('setup').hidden;const q=!$('cars').hidden,pp=!$('prep').hidden;if(!g&&!q&&!pp&&$('stats').hidden)return;e.stopImmediatePropagation();if(e.code==='Escape')q?carsClose():g?closeSetup():pp?prepBack():statsClose()},true)}
+ addEventListener('keydown',e=>{const g=!$('setup').hidden;const q=!$('cars').hidden,pp=!$('prep').hidden;const lp=!$('lbp').hidden;if(!g&&!q&&!pp&&!lp&&$('stats').hidden)return;e.stopImmediatePropagation();if(e.code==='Escape')lp?$('lbBk').click():q?carsClose():g?closeSetup():pp?prepBack():statsClose()},true)}
 
 /* ---------- menu wiring ---------- */
 // left and right move between tabs
 function tabKeys(e){const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const L=[...e.currentTarget.children],k=L.indexOf(document.activeElement);if(k<0)return;const b=L[(k+d+L.length)%L.length];b.click();b.focus();e.preventDefault()}
 function segs(){radUI();for(const[id,k]of[['wxSeg','wx'],['ersSeg','ers'],['steerSeg','steer'],['steerSeg2','steer'],['tsSeg','tsens'],['tsSeg2','tsens'],['f1Seg','f1'],['skillSeg','skill'],['gridSeg','grid'],['assistSeg','assist'],['wearSeg','wear'],['failSeg','fail'],['lineSeg','line'],['rcSeg','rc'],['formSeg','form'],['radSeg','rad'],['heatSeg','heat'],['dmgSeg','dmg'],['lookSeg','look'],['gfxSeg','gfx']])for(const b of $(id).children)b.setAttribute('aria-pressed',String(+b.dataset.v===+S[k]))}
-function goLabel(){if(THREEok)$('go').textContent=qualiOn()?'Start qualifying':'Next: strategy';mSum()}
+function goLabel(){if(THREEok)$('go').textContent=S.mt==='daily'?dayGoTxt():qualiOn()?'Start qualifying':'Next: strategy';mSum()}
 // the line beside the main button: what is about to happen
 const WXL=['Dry','Showers','Rain','Local climate'],GRL=['from the back','from the middle','from pole','qualifying first'];
-function mSum(){const w=S.mt==='watch';$('mSum').innerHTML=`<b>${esc(TRACKS[S.track].name)}</b><span>${lapsN(S.laps)} · ${S.f1?'F1 2026':(w?Math.max(5,S.bots)+' cars':S.bots+(S.bots===1?' bot':' bots'))} · ${WXL[S.wx].toLowerCase()}${w?'':' · '+GRL[S.grid]}</span>`}
-function menuTab(v){radUI();if(v){S.mt=v;save();$('mBody').scrollTop=0}const t=['race','career','watch','opts'].includes(S.mt)?S.mt:S.mt='race';document.querySelector('#menu .panel').dataset.m=t;for(const b of $('mTabs').children)b.setAttribute('aria-selected',String(b.dataset.v===t));
+function mSum(){if(S.mt==='daily'){$('mSum').innerHTML=daySum();return}const w=S.mt==='watch';$('mSum').innerHTML=`<b>${esc(TRACKS[S.track].name)}</b><span>${lapsN(S.laps)} · ${S.f1?'F1 2026':(w?Math.max(5,S.bots)+' cars':S.bots+(S.bots===1?' bot':' bots'))} · ${WXL[S.wx].toLowerCase()}${w?'':' · '+GRL[S.grid]}</span>`}
+function menuTab(v){radUI();if(v){S.mt=v;save();$('mBody').scrollTop=0}const t=['race','daily','career','watch','opts'].includes(S.mt)?S.mt:S.mt='race';document.querySelector('#menu .panel').dataset.m=t;for(const b of $('mTabs').children)b.setAttribute('aria-selected',String(b.dataset.v===t));$('dayDot').hidden=!!(LBS.d[dayNow()]&&LBS.d[dayNow()].a);if(t==='daily'){lbInit();dayDraw()}else goLabel();
  if(t==='career')for(const[w,id,bt]of[[0,'cSt','careerBtn'],[1,'wSt','wcarBtn']]){const c=CSL[w];$(bt).textContent=c?'Continue':'Start a career';if(!c){$(id).textContent='No career yet.';continue}const m=c.teams[c.team],d=myDrv(c),n=calOf(c).length,k=dTable(c).findIndex(x=>x.d.isP)+1;$(id).innerHTML=`<span class="sw" style="background:${hexS(m.col)}"></span><b>${esc(m.name)}</b> ${w?esc(d.name)+' · ':''}season ${c.season}, ${c.round>=n?'complete':'round '+(c.round+1)+' of '+n}${c.round?' · P'+k:''}`}mSum()}
 function f1Menu(){$('f1Row').hidden=!S.f1;$('botsRow').hidden=!!S.f1;$('f1drv').value=S.f1drv;carMenu()}
 function syncMenu(){f1Menu();if(!TRACKS[S.track])S.track=0;$('trackSel').value=S.track;trkInfo();if(THREEok)setupInfo();$('bots').value=S.bots;$('botsOut').textContent=S.bots;$('laps').value=S.laps;$('lapsOut').textContent=S.laps;segs();menuTab()}
@@ -5053,17 +5211,17 @@ $('mTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('laps').addEventListener('input',e=>{S.laps=+e.target.value;$('lapsOut').textContent=S.laps;save();mSum()});
 $('careerBtn').addEventListener('click',()=>{if(!THREEok)return;goWide();careerMode(0);careerHub(careerSave?'hub':'pick')});
 // the first tap fills the phone's screen and, for tilt steering, asks for the motion sensor before the lights come on
-$('go').addEventListener('click',async()=>{if(!THREEok||$('go').disabled)return;const ask=isTouch&&S.steer===1&&!TL.ok&&window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission;Snd.prime();const p=goWide();if(ask){$('go').disabled=true;await Promise.race([p,new Promise(r=>setTimeout(r,15000))]);$('go').disabled=false}qualiOn()?startWeekend():prepRace('menu')});
+$('go').addEventListener('click',async()=>{if(!THREEok||$('go').disabled)return;const ask=isTouch&&S.steer===1&&!TL.ok&&window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission;Snd.prime();const p=goWide();if(ask){$('go').disabled=true;await Promise.race([p,new Promise(r=>setTimeout(r,15000))]);$('go').disabled=false}S.mt==='daily'?dayStart():qualiOn()?startWeekend():prepRace('menu')});
 $('resume').addEventListener('click',()=>{goWide();setPause(false)});
-$('restart').addEventListener('click',()=>{if(mode==='quali')startWeekend();else if(W){if(W.my)WXK=raceWx;startWatch(W.my?raceGrid:undefined)}else{WXK=raceWx;startRace(raceGrid||undefined)}});
+$('restart').addEventListener('click',()=>{if(DR)dayStart();else if(mode==='quali')startWeekend();else if(W){if(W.my)WXK=raceWx;startWatch(W.my?raceGrid:undefined)}else{WXK=raceWx;startRace(raceGrid||undefined)}});
 $('qNext').addEventListener('click',qNext);$('qSkip').addEventListener('click',qSkipAll);$('qMenu').addEventListener('click',toMenu);
 $('quit').addEventListener('click',toMenu);
-$('again').addEventListener('click',()=>CAR?careerAfterRace():W?startWatch():qualiOn()?startWeekend():prepRace('results'));
+$('again').addEventListener('click',()=>DR?dayStart():CAR?careerAfterRace():W?startWatch():qualiOn()?startWeekend():prepRace('results'));
 $('toMenu').addEventListener('click',toMenu);
 $('pauseBtn').addEventListener('click',()=>{if($('results').hidden&&$('qres').hidden)setPause(!paused)});
 $('pitBtn').addEventListener('click',e=>{e.currentTarget.blur();mode==='quali'?endMySession():togglePit()});
 function cycleCam(){const f1=player&&player.mesh.f1;camMode=(camMode+1)%(f1?5:4);camSnap=true;flash(['Chase camera','Far chase camera',f1?'Nose camera':'Bonnet camera','Cockpit','Halo camera'][camMode],.9)}
-steerInit();watchInit();wmInit();rvInit();garageInit();revInit();$('statsBtn').addEventListener('click',()=>{if(THREEok)statsOpen('menu')});
+steerInit();watchInit();wmInit();rvInit();garageInit();revInit();$('statsBtn').addEventListener('click',()=>{if(THREEok)statsOpen('menu')});$('lbTrk').addEventListener('click',()=>lbOpen('menu','l',S.track));
 $('camBtn').addEventListener('click',e=>{e.currentTarget.blur();cycleCam()});
 hot&&hot.snapshot&&hot.snapshot(()=>({S}));
 
@@ -5086,7 +5244,7 @@ function boot(data){
  requestAnimationFrame(frame);
 }
 hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data||{});
-window.__game={stEnd,get SRL(){return SRL},skLv,skAdd,skAt,skRace,skTrain,SKL,PW,wmStat,wmBox,wmStay,wmPace,wmGive,wmOpts,wmGrid,wmSu,wSpd,wmP,careerMode,CSL,DRT,moAdd,moRace,prMake,prSay,PQ,OENG,OFAC,oFL,CST,ovr,cx,F1T,TEAMS,CARN,carOf,mkCar,carFx,relP,relRoll,failGo,MFT,MFP,rating,carFix,carWinter,carLevel,PKG,PKB,pkOf,pkPlan,pkNo,pkNet,pkFx,pkGo,pkDo,pkFix,dvOf,dvSlots,dvAuto,dvLen,nxPut,nxSh,nxNeed,rivalDev,rivalGo,HDR,set dvZ(v){dvZ=v},set dvH(v){dvH=v},dTable,cTable,tRank,expOf,standings,carsOpen,carsClose,carMenu,myCar,get IR(){return IR},get irGo(){return irGo},irCause,irPlay,irTick,frame,setPause,get paused(){return paused},mny,GOAL,moneyRace,moneyFix,hire,signSponsor,careerMate,openWindow,mkOffers,mkMarket,staffOf,SROLE,buyDp,mkSponsor,RAD,EP,radOpts,radOpen,radPick,mateOf,ordPass,ordHold,radGaps,radTyres,radStrat,radWx,radCar,rl,get W(){return W},heatRef,heatSet,tempG,get FORM(){return FORM},formSkip,formStart,get RED(){return RED},redFlag,redGo,get goT(){return goT},SLIPS,set slipX(v){slipX=v},slipOdds,toMenu,startRace,FLAGX,oweTo,flagPass,VO,voSay,voStop,TTS,radTry,Snd,radPump,prepOpen,prepGo,prTick,prepBack,prepRace,prepPlan,planBest,planCost,planCards,wxSay,prCall,prNx,get PREP(){return PREP},get PLAN(){return PLAN},set PLAN(v){PLAN=v},get PR(){return PR},menuTab,get ST(){return ST},get SR(){return SR},stEnd,statsOpen,statsClose,openSetup,closeSetup,curSu,setupFx,lapSim,carSim,engineer,SUK,garage,get SEC(){return SEC},secEnds,launchOpt,revHUD,get cd(){return countdown},get CS(){return careerSave},set CS(v){careerSave=v},careerSign,careerSeasonNext,careerSeasonEnd,careerFix,mkCal,updateHUD,showResults,PTS,soft:{dmgHUD,partHit,get outs(){return outs},get deb(){return deb},softSync,assess,repair,PC,CN,SO,respWhy},mk:{get camera(){return camera},setCam(k){camMode=k;camSnap=true},get rain(){return rainM},vis(dt){updateVisuals(dt);updateCamera(dt)},cam(dt){updateCamera(dt)},makeCarMesh,makeF1Mesh,F1T,get scene(){return scene},get renderer(){return renderer},draw,get post(){return post},get low(){return gfxLow}},buildTrack,TRACKS,F1CAL,CLASSIC,get HW(){return [HALFW,WALLD]},get CAR(){return CAR},careerNew,careerAfterRace,careerHub,careerStart,RC,deploySC,get Q(){return Q},startWeekend,endSession,qSimRest,get warp(){return warp},qNext,get player(){return player},get cars(){return cars},get mode(){return mode},get T(){return T},keys,step,startRace,S,get rt(){return raceTime},get resp(){return respN},respWhy,get line(){return raceLine},get hits(){return hitN},hitTy,WX,wxStart,wxAhead,strat,stratCar,stratTyre,stratPit,wxPath,gExp,baseLap,tyF,get LT(){return LT},get wearLap(){return wearLap},waterAt,tyreWet,bestTyre,ERS,otPress,ersCycle,TL,onOri,tiltAxis,flash,MOVES,startWatch,get W(){return W},get AN(){return AN},VO,gapS,annNext,wxNeed,rvStart,rvNext,rvEnd,get RP(){return RP},get RV(){return RV},rvFrame,wPick,wView,wScores,tvCams,V3:THREE.Vector3};
+window.__game={stEnd,get SRL(){return SRL},skLv,skAdd,skAt,skRace,skTrain,SKL,PW,wmStat,wmBox,wmStay,wmPace,wmGive,wmOpts,wmGrid,wmSu,wSpd,wmP,careerMode,CSL,DRT,moAdd,moRace,prMake,prSay,PQ,OENG,OFAC,oFL,CST,ovr,cx,F1T,TEAMS,CARN,carOf,mkCar,carFx,relP,relRoll,failGo,MFT,MFP,rating,carFix,carWinter,carLevel,PKG,PKB,pkOf,pkPlan,pkNo,pkNet,pkFx,pkGo,pkDo,pkFix,dvOf,dvSlots,dvAuto,dvLen,nxPut,nxSh,nxNeed,rivalDev,rivalGo,HDR,set dvZ(v){dvZ=v},set dvH(v){dvH=v},dTable,cTable,tRank,expOf,standings,carsOpen,carsClose,carMenu,myCar,get IR(){return IR},get irGo(){return irGo},irCause,irPlay,irTick,frame,setPause,get paused(){return paused},mny,GOAL,moneyRace,moneyFix,hire,signSponsor,careerMate,openWindow,mkOffers,mkMarket,staffOf,SROLE,buyDp,mkSponsor,RAD,EP,radOpts,radOpen,radPick,mateOf,ordPass,ordHold,radGaps,radTyres,radStrat,radWx,radCar,rl,get W(){return W},heatRef,heatSet,tempG,get FORM(){return FORM},formSkip,formStart,get RED(){return RED},redFlag,redGo,get goT(){return goT},SLIPS,set slipX(v){slipX=v},slipOdds,toMenu,startRace,LB,LBS,lbRows,lbPush,lbInit,lbOpen,lbMin,nameFix,dayMake,dayNow,dayStart,dayFin,dayOff,dayVal,DTW,get DR(){return DR},get KEEP(){return KEEP},FLAGX,oweTo,flagPass,VO,voSay,voStop,TTS,radTry,Snd,radPump,prepOpen,prepGo,prTick,prepBack,prepRace,prepPlan,planBest,planCost,planCards,wxSay,prCall,prNx,get PREP(){return PREP},get PLAN(){return PLAN},set PLAN(v){PLAN=v},get PR(){return PR},menuTab,get ST(){return ST},get SR(){return SR},stEnd,statsOpen,statsClose,openSetup,closeSetup,curSu,setupFx,lapSim,carSim,engineer,SUK,garage,get SEC(){return SEC},secEnds,launchOpt,revHUD,get cd(){return countdown},get CS(){return careerSave},set CS(v){careerSave=v},careerSign,careerSeasonNext,careerSeasonEnd,careerFix,mkCal,updateHUD,showResults,PTS,soft:{dmgHUD,partHit,get outs(){return outs},get deb(){return deb},softSync,assess,repair,PC,CN,SO,respWhy},mk:{get camera(){return camera},setCam(k){camMode=k;camSnap=true},get rain(){return rainM},vis(dt){updateVisuals(dt);updateCamera(dt)},cam(dt){updateCamera(dt)},makeCarMesh,makeF1Mesh,F1T,get scene(){return scene},get renderer(){return renderer},draw,get post(){return post},get low(){return gfxLow}},buildTrack,TRACKS,F1CAL,CLASSIC,get HW(){return [HALFW,WALLD]},get CAR(){return CAR},careerNew,careerAfterRace,careerHub,careerStart,RC,deploySC,get Q(){return Q},startWeekend,endSession,qSimRest,get warp(){return warp},qNext,get player(){return player},get cars(){return cars},get mode(){return mode},get T(){return T},keys,step,startRace,S,get rt(){return raceTime},get resp(){return respN},respWhy,get line(){return raceLine},get hits(){return hitN},hitTy,WX,wxStart,wxAhead,strat,stratCar,stratTyre,stratPit,wxPath,gExp,baseLap,tyF,get LT(){return LT},get wearLap(){return wearLap},waterAt,tyreWet,bestTyre,ERS,otPress,ersCycle,TL,onOri,tiltAxis,flash,MOVES,startWatch,get W(){return W},get AN(){return AN},VO,gapS,annNext,wxNeed,rvStart,rvNext,rvEnd,get RP(){return RP},get RV(){return RV},rvFrame,wPick,wView,wScores,tvCams,V3:THREE.Vector3};
 }
 </script>
 </body>
