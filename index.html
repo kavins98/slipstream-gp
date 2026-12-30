@@ -127,6 +127,7 @@ tr.me td{background:var(--red);color:#fff}
 #tiltI{position:absolute;left:10px;right:10px;bottom:5px;height:3px;border-radius:2px;background:var(--line)}#tiltI i{position:absolute;top:-3px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--red)}
 .note{margin:6px 0 0;font-size:13px}.mhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.clr{display:flex;gap:4px;align-items:center;height:36px}
 /* touch */
+#shd{position:fixed;inset:0;z-index:15;touch-action:none}#shd[hidden]{display:none}
 #touch{position:fixed;inset:0;z-index:11;pointer-events:none;--p:clamp(80px,26vh,112px)}
 #touch button{position:absolute;bottom:var(--sb);width:var(--p);height:var(--p);border-radius:22px;border:2px solid rgba(255,255,255,.5);background:rgba(14,16,20,.42);color:#fff;font:800 20px/1.1 "Saira Condensed";letter-spacing:.03em;pointer-events:auto;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;padding:0}
 #touch button small{display:block;font:600 12px/1.2 Inter,sans-serif;letter-spacing:0;opacity:.85}
@@ -449,6 +450,7 @@ tr.me td{background:var(--red);color:#fff}
  <div id="radb" role="status" hidden><b id="radW">Engineer</b><span id="radX"></span></div>
 </div>
 
+<div id="shd" aria-hidden="true" hidden></div>
 <div id="touch" hidden>
  <button id="tE" type="button" aria-label="Battery mode"><span>Battery</span><small id="tEm"></small></button>
  <button id="tO" type="button" aria-label="Overtake mode">OVERTAKE<small></small></button>
@@ -1140,7 +1142,7 @@ const touchy=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matc
 const gfxFast=()=>S.gfx===2||S.gfx===0&&(touchy||gfxLow>0);
 function draw(cam){cullProps(cam);if(wheelB)wheelB.update(cam);if(post)post.draw(cam);else renderer.render(scene,cam)}
 let gfxWas=null;
-function resize(){const w=innerWidth,h=innerHeight,fast=gfxFast(),px=(fast?1.3e6:2.8e6)*(gfxLow>1&&S.gfx===0?.55:1);
+let seenW=0,seenH=0,seenN=0;function resize(){const w=Math.max(1,seenW=innerWidth),h=Math.max(1,seenH=innerHeight),fast=gfxFast(),px=(fast?1.3e6:2.8e6)*(gfxLow>1&&S.gfx===0?.55:1);
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,fast?1.3:1.6,Math.sqrt(px/Math.max(1,w*h))));renderer.setSize(w,h,false);
  if(gfxWas!==fast){gfxWas=fast;renderer.shadowMap.type=fast?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;if(post){post.hdr.dispose();post.hdr.samples=fast?2:4}
   if(sun){const z=fast?1024:2048;sun.shadow.mapSize.set(z,z);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
@@ -2975,20 +2977,30 @@ const VO={k:'none',t:null,tok:0,busy:false,who:'',by:'',hold:0,drawn:false,on:tr
  Three things together, because no single one works on every phone: the viewport line forbids zooming (apps and Android follow it, Safari does not),
  touch-action forbids it in the styles, and here the game takes the touch as it lands, before the phone can make a gesture of it. Where a finger can
  scroll something, only the second of two quick taps is taken. A touch that is taken gives no click of its own, so the page sends one when the finger
- lifts. Fields and links are always left alone */
+ lifts. Fields and links are always left alone.
+ On top of that, while driving or watching, #shd lies over the controls: one clear layer as big as the screen. An iPhone zooms in on the thing under the
+ finger, and on something that already fills the screen there is nothing to zoom in on. The layer hands every touch on to the control below it */
+const shd=$('shd'),under=(x,y)=>document.elementsFromPoint(x,y).find(e=>e!==shd)||document.body;
+{const at=new Map();shd.hidden=!isTouch;
+ // the pointer gets a number of its own, so that no control can capture the real one and hear everything twice
+ const pass=(e,g)=>{const q=new PointerEvent(e.type,{bubbles:true,cancelable:true,view:window,clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId+1e6,pointerType:e.pointerType,isPrimary:e.isPrimary,button:e.button,buttons:e.buttons});g.dispatchEvent(q);if(q.defaultPrevented&&e.cancelable)e.preventDefault()};
+ shd.addEventListener('pointerdown',e=>{const g=under(e.clientX,e.clientY);at.set(e.pointerId,g);pass(e,g)});
+ shd.addEventListener('pointermove',e=>{const g=at.get(e.pointerId);if(g)pass(e,g)});
+ for(const k of['pointerup','pointercancel'])shd.addEventListener(k,e=>{const g=at.get(e.pointerId);if(g){at.delete(e.pointerId);pass(e,g)}});
+ shd.addEventListener('click',e=>{if(e.isTrusted)under(e.clientX,e.clientY).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:e.clientX,clientY:e.clientY}))})}
 {const on=new Map(),OWN='select,input,textarea,a[href]',HIT='button,label,summary,[role=button]';let last=-1e4,lx=0,ly=0;
  const near=(e,q)=>e.closest?e.closest(q):null,rolls=e=>{let v,h;for(;e&&e!==document.body;e=e.parentElement){const s=getComputedStyle(e);if(!v&&/auto|scroll/.test(s.overflowY)&&e.scrollHeight>e.clientHeight+1)v=e;if(!h&&/auto|scroll/.test(s.overflowX)&&e.scrollWidth>e.clientWidth+1)h=e}return v||h?{v,h}:null};
  document.addEventListener('touchstart',e=>{const n=e.timeStamp;let take=false;for(const t of e.changedTouches){const g=t.target;if(near(g,OWN)){take=false;break}
    if(n-last<400&&Math.hypot(t.clientX-lx,t.clientY-ly)<70||!rolls(g))take=true}
   if(take){e.preventDefault();const f=document.activeElement;if(f&&f.matches('input[type=text]'))f.blur()}
-  for(const t of e.changedTouches)on.set(t.identifier,{n,x:t.clientX,y:t.clientY,px:t.clientX,py:t.clientY,g:t.target,k:take&&e.defaultPrevented,r:take&&rolls(t.target),m:0})},{passive:false,capture:true});
+  for(const t of e.changedTouches)on.set(t.identifier,{n,x:t.clientX,y:t.clientY,px:t.clientX,py:t.clientY,g:t.target===shd?under(t.clientX,t.clientY):t.target,k:take&&e.defaultPrevented,r:take&&rolls(t.target),m:0})},{passive:false,capture:true});
  // a taken touch that turns out to be a flick: scroll by hand
  document.addEventListener('touchmove',e=>{for(const t of e.changedTouches){const o=on.get(t.identifier);if(!o||!o.k||!o.r)continue;if(!o.m&&Math.hypot(t.clientX-o.x,t.clientY-o.y)<10)continue;o.m=1;if(o.r.v)o.r.v.scrollTop-=t.clientY-o.py;if(o.r.h)o.r.h.scrollLeft-=t.clientX-o.px;o.px=t.clientX;o.py=t.clientY}},{passive:true,capture:true});
  document.addEventListener('touchcancel',e=>{for(const t of e.changedTouches)on.delete(t.identifier)},{passive:true,capture:true});
  document.addEventListener('touchend',e=>{const n=e.timeStamp;for(const t of e.changedTouches){const o=on.get(t.identifier);if(!o)continue;on.delete(t.identifier);const d=Math.hypot(t.clientX-o.x,t.clientY-o.y),q=n-o.n;
    if(d<20&&q<800&&!o.m){last=n;lx=t.clientX;ly=t.clientY}
    if(!o.k)continue;if(e.cancelable)e.preventDefault();if(!o.g.isConnected||q>1200||o.m)continue;
-   const b=near(o.g,HIT),u=document.elementFromPoint(t.clientX,t.clientY);if(b?u&&b.contains(u):d<20)o.g.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:t.clientX,clientY:t.clientY}))}},{passive:false})}
+   const b=near(o.g,HIT),u=under(t.clientX,t.clientY);if(b?u&&b.contains(u):d<20)o.g.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:t.clientX,clientY:t.clientY}))}},{passive:false})}
 function voInit(){voKind();if(window.claude&&claude.use)try{claude.use('tts').then(t=>{if(!t)return;VO.t=t;try{t.onSound&&t.onSound(e=>{VO.drawn=e.drawn;VO.on=e.on;voKind()})}catch(e){}try{t.onState&&t.onState(e=>{if(e.state==='speaking')VO.spoke=true;else if(e.state==='idle'&&e.reason==='not_granted'){VO.off=true;voKind()}else if(e.state==='idle'&&e.reason==='viewer_stopped'&&VO.spoke&&!VO.drawn){VO.hush=true;annUI()}})}catch(e){}if(W)voSlot(true);voKind()},()=>{})}catch(e){}
  // sound may only begin after a tap or a key: the first one wakes up everything that can speak
  for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,voWake,{capture:true,passive:true})}
@@ -4902,7 +4914,7 @@ function qHUD(){
 let last=performance.now(),acc=0;
 function frame(t){
  requestAnimationFrame(frame);
- let dt=Math.min(.05,(t-last)/1000);autoGfx(t-last);last=t;
+ let dt=Math.min(.05,(t-last)/1000);autoGfx(t-last);last=t;if(++seenN%30===0&&(innerWidth!==seenW||innerHeight!==seenH))resize();
  if(RV)return rvFrame(paused?0:dt);
  const sx=W&&W.spd||1,ff=sx>9&&mode!=='done',vs=ff?1:sx; // watching a career: one to four times the speed, or as fast as it goes
  if(!paused&&mode!=='red'){const w=warp&&mode==='quali',t0=performance.now();acc+=ff?0:dt*vs;let n=0;
